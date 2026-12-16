@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0c15">
+  <title>Présentation · Wiki Prisme</title>
+  <meta name="description" content="Comprendre le rôle du serveur, du web, du plugin et des applis.">
+  <link rel="canonical" href="https://cabalgames.fr/prisme/wiki/presentation.html">
+  <link rel="icon" href="../media/prisme.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../prisme.css?v=3">
+  <link rel="stylesheet" href="../wiki.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top wrap">
+    <a class="brand" href=".././" aria-label="Prisme, accueil"><img src="../media/prisme.svg" width="32" height="32" alt=""><span>PRISME</span></a>
+    <nav aria-label="Navigation principale">
+      <a href=".././#installation">Installation</a>
+      <a href="../wiki.html">Wiki</a>
+      <a class="nav-download" href=".././#telechargements">Télécharger <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+  <main id="contenu">
+    <header class="wiki-hero">
+      <div class="wrap">
+        <p class="platforms"><a href="../wiki.html">Wiki</a></p>
+        <h1>Présentation</h1>
+        <p>Comprendre le rôle du serveur, du web, du plugin et des applis.</p>
+      </div>
+    </header>
+    <div class="wrap wiki-layout">
+      <aside class="wiki-aside"><nav class="wiki-toc" aria-label="Chapitres du wiki"><h2>Chapitres</h2><ul><li><a href="../wiki/presentation.html" aria-current="page">Présentation</a></li><li><a href="../wiki/installation.html">Installation</a></li><li><a href="../wiki/administration.html">Administration</a></li><li><a href="../wiki/plugin.html">Plugin</a></li><li><a href="../wiki/applis.html">Applis</a></li><li><a href="../wiki/depannage.html">Dépannage</a></li></ul></nav><nav class="wiki-toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ul><li><a href="#glossaire">Glossaire</a></li></ul></nav></aside>
+      <article class="wiki-content">
+<p>Prisme est un ensemble construit autour d'un serveur <strong>Jellyfin</strong> (logiciel libre de médiathèque) :</p>
+<div class="wiki-table" role="region" aria-label="Tableau de référence" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Élément</th>
+<th scope="col">Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prisme pour macOS</strong> (<code>Prisme.app</code>)</td>
+<td>Une seule application qui contient tout : le serveur Jellyfin 12.4 officiel (non modifié), FFmpeg, l'interface Prisme Web, le plugin Prisme Métadonnées et un lanceur dans la barre des menus.</td>
+</tr>
+<tr>
+<td><strong>Prisme Web</strong></td>
+<td>L'interface web du serveur (lecture et administration), adaptée de celle de Jellyfin. Ouverte depuis le navigateur.</td>
+</tr>
+<tr>
+<td><strong>Prisme Métadonnées</strong></td>
+<td>Le plugin du serveur : complète les fiches, identifie les fichiers, cherche les images, calcule les recommandations, sert les catégories aux applis.</td>
+</tr>
+<tr>
+<td><strong>Prisme TV</strong></td>
+<td>L'appli Android TV, pensée pour la télécommande.</td>
+</tr>
+<tr>
+<td><strong>Prisme Mobile</strong></td>
+<td>L'appli Android pour téléphone.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Points communs importants :</p>
+<ul>
+<li>Le serveur reste un serveur Jellyfin : <strong>toutes les applis Jellyfin</strong> peuvent aussi s'y connecter.</li>
+<li>Les <strong>clés de services</strong> (TMDb, OMDb, Gemini) restent sur le serveur. Les applis n'en contiennent aucune et n'en
+reçoivent jamais.</li>
+<li>Prisme fonctionne <strong>sans aucune clé</strong> : chaque clé ajoute des fonctions, aucune n'est obligatoire.</li>
+</ul>
+<h2 id="glossaire">Glossaire</h2>
+<ul>
+<li><strong>Fiche</strong> : la page d'un film ou d'une série (métadonnées et images).</li>
+<li><strong>Saga</strong> : collection de films (par ex. tous les « Toy Story ») affichée comme une seule carte.</li>
+<li><strong>Actualiser les métadonnées</strong> : relire les informations d'une fiche depuis les sources (menu ⋮ d'une fiche).</li>
+<li><strong>Champ verrouillé</strong> : champ qu'aucun outil automatique ne modifie (cadenas dans l'éditeur de métadonnées).</li>
+<li><strong>TMDb / OMDb / Gemini</strong> : base de films et séries / notes IMDb et Rotten Tomatoes / IA de Google.</li>
+<li><strong>Classification</strong> : âge conseillé (par ex. FR-12, PG-13).</li>
+</ul>
+
+
+      </article>
+    </div>
+  </main>
+  <footer class="wrap footer"><a href=".././">Retour à Prisme</a><a href=".././#sources">Sources et licences</a><a href="https://github.com/Totocabal/prisme">Code source et assistance sur GitHub ↗</a></footer>
+</body>
+</html>

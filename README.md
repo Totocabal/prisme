@@ -30,6 +30,8 @@ dotnet publish plugin/Jellyfin.Plugin.PrismeMetadata/Jellyfin.Plugin.PrismeMetad
 
 Le mini-site ne nécessite aucune compilation. Il peut être prévisualisé avec `python3 -m http.server --directory site 8080`.
 
+Le [Markdown du wiki](wiki/Prisme-source-du-wiki.md) sert de référence aux pages statiques. Installe `markdown-it-py==4.0.0` dans un environnement Python, puis lance `python3 wiki/generer.py` pour les régénérer.
+
 ## Distribution et licences
 
 Les APK de cette version utilisent la signature Android de développement configurée par le projet. Le paquet macOS est destiné aux Mac Apple Silicon et utilise une signature ad hoc.

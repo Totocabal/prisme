@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0c15">
+  <title>Installation · Wiki Prisme</title>
+  <meta name="description" content="Installer Prisme sur Mac, créer le premier compte et retrouver l’adresse du serveur.">
+  <link rel="canonical" href="https://cabalgames.fr/prisme/wiki/installation.html">
+  <link rel="icon" href="../media/prisme.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../prisme.css?v=3">
+  <link rel="stylesheet" href="../wiki.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top wrap">
+    <a class="brand" href=".././" aria-label="Prisme, accueil"><img src="../media/prisme.svg" width="32" height="32" alt=""><span>PRISME</span></a>
+    <nav aria-label="Navigation principale">
+      <a href=".././#installation">Installation</a>
+      <a href="../wiki.html">Wiki</a>
+      <a class="nav-download" href=".././#telechargements">Télécharger <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+  <main id="contenu">
+    <header class="wiki-hero">
+      <div class="wrap">
+        <p class="platforms"><a href="../wiki.html">Wiki</a></p>
+        <h1>Installation</h1>
+        <p>Installer Prisme sur Mac, créer le premier compte et retrouver l’adresse du serveur.</p>
+      </div>
+    </header>
+    <div class="wrap wiki-layout">
+      <aside class="wiki-aside"><nav class="wiki-toc" aria-label="Chapitres du wiki"><h2>Chapitres</h2><ul><li><a href="../wiki/presentation.html">Présentation</a></li><li><a href="../wiki/installation.html" aria-current="page">Installation</a></li><li><a href="../wiki/administration.html">Administration</a></li><li><a href="../wiki/plugin.html">Plugin</a></li><li><a href="../wiki/applis.html">Applis</a></li><li><a href="../wiki/depannage.html">Dépannage</a></li></ul></nav><nav class="wiki-toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ul><li><a href="#fichiers-et-guides">Fichiers et guides</a></li></ul></nav></aside>
+      <article class="wiki-content">
+<ul>
+<li>Configuration : macOS 12 ou ultérieur, Mac Apple Silicon.</li>
+<li>Un seul paquet <code>Prisme-&lt;version&gt;.pkg</code> installe <code>Prisme.app</code>. Il n'est pas nécessaire d'installer Jellyfin.
+L'installation demande le mot de passe administrateur du Mac et remplace la version précédente.</li>
+<li><strong>Premier lancement</strong> : le serveur démarre et l'assistant de création du premier compte s'ouvre dans le navigateur.
+L'assistant contient une étape Prisme <strong>« Services facultatifs »</strong> : on peut y saisir et tester les clés, ou
+choisir <strong>« Plus tard »</strong> (elles se règlent ensuite dans <a href="administration-cles-de-services.html">Administration → Prisme → Clés de services</a>).</li>
+<li><strong>Menu Prisme</strong> (icône de la barre des menus) :
+<ul>
+<li>affiche l'<strong>adresse du serveur</strong> à saisir dans l'appli TV (un clic la copie) ;</li>
+<li>ouvre l'interface ;</li>
+<li>démarre, redémarre ou arrête le serveur ;</li>
+<li>option pour ouvrir Prisme à la connexion au Mac.</li>
+</ul>
+</li>
+<li><strong>Arrêter le serveur</strong> interrompt les lectures en cours. <strong>Quitter le lanceur</strong> ferme seulement l'icône : le serveur continue.</li>
+<li><strong>Avec un Jellyfin existant</strong> : si une bibliothèque Jellyfin existe déjà sur le compte macOS
+(<code>~/Library/Application Support/jellyfin</code>), Prisme l'utilise sur place (mêmes comptes, médias, progression, sans copie).
+Sinon, les données sont créées dans <code>~/Library/Application Support/Prisme</code>. Si Jellyfin tourne déjà, Prisme propose
+de prendre sa place : les deux ne doivent pas tourner en même temps sur la même bibliothèque.</li>
+<li>Le plugin est copié dans les données du serveur s'il est absent ou plus ancien. S'il a été désinstallé depuis
+l'administration, il n'est pas remis.</li>
+<li>Journal du lanceur : <code>log/prisme-launcher.log</code> dans le dossier des données.</li>
+</ul>
+<h2 id="fichiers-et-guides">Fichiers et guides</h2>
+<ul>
+<li><a href="../#telechargements">Télécharger Prisme</a></li>
+<li><a href="../#installation">Consulter les guides d’installation</a></li>
+</ul>
+
+
+      </article>
+    </div>
+  </main>
+  <footer class="wrap footer"><a href=".././">Retour à Prisme</a><a href=".././#sources">Sources et licences</a><a href="https://github.com/Totocabal/prisme">Code source et assistance sur GitHub ↗</a></footer>
+</body>
+</html>

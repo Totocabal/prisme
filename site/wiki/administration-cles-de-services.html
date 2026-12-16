@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0c15">
+  <title>Clés de services · Wiki Prisme</title>
+  <meta name="description" content="Administration Prisme · Prisme">
+  <link rel="canonical" href="https://cabalgames.fr/prisme/wiki/administration-cles-de-services.html">
+  <link rel="icon" href="../media/prisme.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../prisme.css?v=3">
+  <link rel="stylesheet" href="../wiki.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top wrap">
+    <a class="brand" href=".././" aria-label="Prisme, accueil"><img src="../media/prisme.svg" width="32" height="32" alt=""><span>PRISME</span></a>
+    <nav aria-label="Navigation principale">
+      <a href=".././#installation">Installation</a>
+      <a href="../wiki.html">Wiki</a>
+      <a class="nav-download" href=".././#telechargements">Télécharger <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+  <main id="contenu">
+    <header class="wiki-hero">
+      <div class="wrap">
+        <p class="platforms"><a href="../wiki.html">Wiki</a> <span aria-hidden="true">/</span> <a href="administration.html">Administration</a></p>
+        <h1>Clés de services</h1>
+        <p>Administration Prisme · Prisme</p>
+      </div>
+    </header>
+    <div class="wrap wiki-layout">
+      <aside class="wiki-aside"><nav class="wiki-toc" aria-label="Chapitres du wiki"><h2>Chapitres</h2><ul><li><a href="../wiki/presentation.html">Présentation</a></li><li><a href="../wiki/installation.html">Installation</a></li><li><a href="../wiki/administration.html">Administration</a></li><li><a href="../wiki/plugin.html">Plugin</a></li><li><a href="../wiki/applis.html">Applis</a></li><li><a href="../wiki/depannage.html">Dépannage</a></li></ul></nav><nav class="wiki-toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ul><li><a href="#a-quoi-ca-sert">À quoi ça sert</a></li><li><a href="#ou-la-trouver">Où la trouver</a></li><li><a href="#ce-quon-voit-a-lecran">Ce qu’on voit à l’écran</a></li><li><a href="#reglages-et-boutons">Réglages et boutons</a></li><li><a href="#effet-dans-les-applis">Effet dans les applis</a></li><li><a href="#bon-a-savoir">Bon à savoir</a></li></ul></nav></aside>
+      <article class="wiki-content">
+<h2 id="a-quoi-ca-sert">À quoi ça sert</h2>
+<p>Ajoute des fonctions facultatives via TMDb, Gemini et OMDb.</p>
+<h2 id="ou-la-trouver">Où la trouver</h2>
+<p>Menu du compte → <strong>Administration</strong> → <strong>Prisme</strong> → <strong>Clés de services</strong>.</p>
+<h2 id="ce-quon-voit-a-lecran">Ce qu’on voit à l’écran</h2>
+<p><strong>Texte d'aide</strong> : « Facultatives : Prisme fonctionne sans elles, ces services ne font qu'ajouter. Les clés restent sur
+le serveur et ne sont plus jamais affichées. »</p>
+<p>Une carte par service :</p>
+<div class="wiki-table" role="region" aria-label="Tableau de référence" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Service</th>
+<th scope="col">Ce qu'il apporte</th>
+<th scope="col">Où obtenir la clé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TMDb</strong></td>
+<td>Affiches, logos, sagas et informations manquantes ; recherche par titre dans l'éditeur d'images ; identification par nom de fichier <em>(2.4.0)</em>.</td>
+<td>themoviedb.org &gt; Paramètres &gt; API (clé v3)</td>
+</tr>
+<tr>
+<td><strong>Gemini</strong></td>
+<td>Recommandations « Pour toi » et « Dans le même esprit » ; traductions en français des résumés et des tags ; rédaction de ce qui manque.</td>
+<td>aistudio.google.com &gt; Get API key</td>
+</tr>
+<tr>
+<td><strong>OMDb</strong></td>
+<td>Notes IMDb et Rotten Tomatoes sur les fiches.</td>
+<td>omdbapi.com &gt; API Key (offre gratuite : 1 000 requêtes par jour)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sur chaque carte :</p>
+<ul>
+<li>pastille <strong>Configurée</strong> / <strong>Non configurée</strong> et lien <strong>Obtenir une clé</strong> ;</li>
+<li>champ <strong>Clé API</strong> (ou <strong>Nouvelle clé</strong> si une clé existe : « Laisser vide pour garder la clé actuelle. ») ;</li>
+<li>pour Gemini seulement, champ <strong>Modèle</strong> (« Le modèle Gemini utilisé pour les recommandations et les traductions. »,
+par défaut <code>gemini-flash-lite-latest</code>) ;</li>
+<li><strong>Tester</strong> : essaie la clé (tapée ou enregistrée) et affiche le résultat ; <strong>Enregistrer</strong> ; <strong>Retirer la clé</strong>.</li>
+</ul>
+<h2 id="reglages-et-boutons">Réglages et boutons</h2>
+<div class="wiki-table" role="region" aria-label="Tableau de référence" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Réglage ou bouton</th>
+<th scope="col">Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Obtenir une clé</strong></td>
+<td>Ouvre le site du service.</td>
+</tr>
+<tr>
+<td><strong>Clé API</strong> ou <strong>Nouvelle clé</strong></td>
+<td>Saisis une clé. Laisse vide pour garder la clé actuelle.</td>
+</tr>
+<tr>
+<td><strong>Modèle</strong> (Gemini)</td>
+<td>Choisit le modèle des recommandations et traductions.</td>
+</tr>
+<tr>
+<td><strong>Tester</strong></td>
+<td>Essaie la clé saisie ou enregistrée.</td>
+</tr>
+<tr>
+<td><strong>Enregistrer</strong></td>
+<td>Enregistre les réglages.</td>
+</tr>
+<tr>
+<td><strong>Retirer la clé</strong></td>
+<td>Supprime la clé de ce service.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="effet-dans-les-applis">Effet dans les applis</h2>
+<p>Les clés restent sur le serveur. Les applis ne les reçoivent jamais.</p>
+<h2 id="bon-a-savoir">Bon à savoir</h2>
+<p>avec une clé Gemini, des titres de la bibliothèque et l'historique du compte sont envoyés à
+Gemini pour calculer les recommandations.</p>
+
+
+      </article>
+    </div>
+  </main>
+  <footer class="wrap footer"><a href=".././">Retour à Prisme</a><a href=".././#sources">Sources et licences</a><a href="https://github.com/Totocabal/prisme">Code source et assistance sur GitHub ↗</a></footer>
+</body>
+</html>

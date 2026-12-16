@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0c15">
+  <title>Identification · Wiki Prisme</title>
+  <meta name="description" content="Administration Prisme · Médiathèque">
+  <link rel="canonical" href="https://cabalgames.fr/prisme/wiki/administration-identification.html">
+  <link rel="icon" href="../media/prisme.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../prisme.css?v=3">
+  <link rel="stylesheet" href="../wiki.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top wrap">
+    <a class="brand" href=".././" aria-label="Prisme, accueil"><img src="../media/prisme.svg" width="32" height="32" alt=""><span>PRISME</span></a>
+    <nav aria-label="Navigation principale">
+      <a href=".././#installation">Installation</a>
+      <a href="../wiki.html">Wiki</a>
+      <a class="nav-download" href=".././#telechargements">Télécharger <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+  <main id="contenu">
+    <header class="wiki-hero">
+      <div class="wrap">
+        <p class="platforms"><a href="../wiki.html">Wiki</a> <span aria-hidden="true">/</span> <a href="administration.html">Administration</a></p>
+        <h1>Identification</h1>
+        <p>Administration Prisme · Médiathèque</p>
+      </div>
+    </header>
+    <div class="wrap wiki-layout">
+      <aside class="wiki-aside"><nav class="wiki-toc" aria-label="Chapitres du wiki"><h2>Chapitres</h2><ul><li><a href="../wiki/presentation.html">Présentation</a></li><li><a href="../wiki/installation.html">Installation</a></li><li><a href="../wiki/administration.html">Administration</a></li><li><a href="../wiki/plugin.html">Plugin</a></li><li><a href="../wiki/applis.html">Applis</a></li><li><a href="../wiki/depannage.html">Dépannage</a></li></ul></nav><nav class="wiki-toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ul><li><a href="#a-quoi-ca-sert">À quoi ça sert</a></li><li><a href="#ou-la-trouver">Où la trouver</a></li><li><a href="#ce-quon-voit-a-lecran">Ce qu’on voit à l’écran</a></li><li><a href="#reglages-et-boutons">Réglages et boutons</a></li><li><a href="#effet-dans-les-applis">Effet dans les applis</a></li><li><a href="#bon-a-savoir">Bon à savoir</a></li></ul></nav></aside>
+      <article class="wiki-content">
+<h2 id="a-quoi-ca-sert">À quoi ça sert</h2>
+<p>Vérifie que chaque film ou série correspond bien à son fichier. Fonction ajoutée en 2.4.0.</p>
+<h2 id="ou-la-trouver">Où la trouver</h2>
+<p>Menu du compte → <strong>Administration</strong> → <strong>Médiathèque</strong> → <strong>Identification</strong>.</p>
+<h2 id="ce-quon-voit-a-lecran">Ce qu’on voit à l’écran</h2>
+<ul>
+<li>Texte d'aide, puis bouton <strong>Vérifier toute la bibliothèque</strong> (lance la tâche « Vérifier l'identification des
+films et séries » ; « Vérification en cours… » pendant qu'elle tourne).</li>
+<li>Pour chaque titre douteux :
+<ul>
+<li>le nom actuel (lien vers la fiche), le <strong>nom du fichier</strong>, le type (Film/Série), l'année et la durée
+(pour une série : « N épisodes de X min ») ;</li>
+<li>la <strong>raison</strong> : « Aucun titre TMDb ne correspond au nom du fichier. », « Plusieurs titres sont possibles. » ou
+« L'identification actuelle ne correspond pas à la durée ou au nom du fichier. » ;</li>
+<li>les <strong>propositions</strong> : affiche, titre (lien vers TMDb), titre original, année, durée, explication
+(par ex. « même titre, année 2019 (fichier 2020), durée 1 h 44 (fichier 1 h 30) ») et note colorée
+(vert ≥ 75, orange ≥ 50, gris en dessous) ;</li>
+<li>bouton <strong>Choisir</strong> sur chaque proposition (la fiche actuelle est marquée « Fiche actuelle ») ;</li>
+<li>bouton <strong>Garder la fiche actuelle</strong> (ou <strong>Ignorer</strong> si le titre n'a pas de fiche) : le titre n'est plus signalé ;</li>
+<li>champ <strong>« Autre titre à chercher (avec l'année si besoin) »</strong> + <strong>Chercher</strong> : remplace les propositions par
+celles du nom tapé.</li>
+</ul>
+</li>
+<li>Quand il n'y a rien : « Aucun doute : tous les titres vérifiés correspondent à leur fichier. »</li>
+<li>Si l'identification automatique est coupée dans le plugin : « L'identification automatique est désactivée… seuls
+les doutes déjà relevés sont listés. »</li>
+</ul>
+<p><strong>Après « Choisir »</strong> : la fiche est entièrement réactualisée depuis TMDb (textes et images), en quelques secondes.</p>
+<h2 id="reglages-et-boutons">Réglages et boutons</h2>
+<div class="wiki-table" role="region" aria-label="Tableau de référence" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Réglage ou bouton</th>
+<th scope="col">Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vérifier toute la bibliothèque</strong></td>
+<td>Lance la tâche <strong>Vérifier l’identification des films et séries</strong>.</td>
+</tr>
+<tr>
+<td><strong>Choisir</strong></td>
+<td>Réactualise la fiche et ses images depuis TMDb.</td>
+</tr>
+<tr>
+<td><strong>Garder la fiche actuelle</strong> ou <strong>Ignorer</strong></td>
+<td>Retire le titre des éléments signalés.</td>
+</tr>
+<tr>
+<td><strong>Autre titre à chercher (avec l’année si besoin)</strong> et <strong>Chercher</strong></td>
+<td>Remplace les propositions par les résultats du nouveau titre.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="effet-dans-les-applis">Effet dans les applis</h2>
+<p>Quand Prisme identifie un titre, Jellyfin reprend la fiche et les images TMDb.</p>
+<h2 id="bon-a-savoir">Bon à savoir</h2>
+<ul>
+<li>
+<p>Prisme lit le <strong>nom du fichier</strong> (ou du dossier pour une série), en retire ce qui n'est pas le titre (qualité, langue,
+codec, groupe de diffusion…) et garde l'<strong>année</strong>. Exemple : <code>Le.Diner.de.Cons.1998.FRENCH.1080p.BluRay.x264-GRP.mkv</code>
+→ « Le Diner de Cons », 1998.</p>
+</li>
+<li>
+<p>Il cherche sur TMDb et donne à chaque candidat une <strong>note sur 100</strong> :</p>
+<div class="wiki-table" role="region" aria-label="Tableau de référence" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Indice</th>
+<th scope="col">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Titre (français ou original, accents et ponctuation ignorés)</td>
+<td>jusqu'à 55</td>
+</tr>
+<tr>
+<td>Année</td>
+<td>+20 si identique, +12 à un an près, −25 si très différente</td>
+</tr>
+<tr>
+<td>Durée du film, ou durée type d'un épisode</td>
+<td>+25 à 3 min près, jusqu'à −25 si très différente</td>
+</tr>
+<tr>
+<td>Nombre d'épisodes d'une série</td>
+<td>−15 si le dossier en contient plus que TMDb</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p><strong>Sûr</strong> (note ≥ 75 et 12 points d'avance sur le suivant) : Prisme identifie seul ; Jellyfin reprend la fiche et
+les images TMDb (affiche, logo, fond).</p>
+</li>
+<li>
+<p><strong>Doute</strong> : le titre apparaît sur cette page avec jusqu'à 5 propositions.</p>
+</li>
+<li>
+<p>Un titre déjà identifié par Jellyfin est aussi vérifié : si la durée ne colle pas (homonyme, par exemple un film
+de 3 minutes identifié comme un long métrage), il est <strong>signalé</strong>, jamais changé sans l'administrateur.</p>
+</li>
+<li>
+<p>Un choix fait par un administrateur (ici ou dans la fenêtre « Identifier » de Jellyfin) n'est <strong>plus jamais remis en cause</strong>.</p>
+</li>
+<li>
+<p>Il faut une <strong>clé TMDb</strong>. Sinon la page affiche : « Il faut une clé TMDb : Administration &gt; Prisme &gt; Clés de services. »</p>
+</li>
+<li>
+<p>Les propositions Prisme apparaissent aussi dans la fenêtre <strong>« Identifier »</strong> de Jellyfin (menu ⋮ d'une fiche),
+avec la mention « Prisme : correspondance N % ». Elles y sont classées <strong>sans la durée</strong> (Jellyfin ne transmet pas
+le fichier) : cette page est plus précise.</p>
+</li>
+<li>
+<p>Les séries sont vérifiées dès que la durée de leurs épisodes est connue ; la tâche repasse chaque nuit à 4 h.</p>
+</li>
+</ul>
+
+
+      </article>
+    </div>
+  </main>
+  <footer class="wrap footer"><a href=".././">Retour à Prisme</a><a href=".././#sources">Sources et licences</a><a href="https://github.com/Totocabal/prisme">Code source et assistance sur GitHub ↗</a></footer>
+</body>
+</html>

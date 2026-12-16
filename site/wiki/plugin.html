@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0c15">
+  <title>Plugin · Wiki Prisme</title>
+  <meta name="description" content="Configurer les métadonnées, l’identification et les tâches planifiées.">
+  <link rel="canonical" href="https://cabalgames.fr/prisme/wiki/plugin.html">
+  <link rel="icon" href="../media/prisme.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../prisme.css?v=3">
+  <link rel="stylesheet" href="../wiki.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top wrap">
+    <a class="brand" href=".././" aria-label="Prisme, accueil"><img src="../media/prisme.svg" width="32" height="32" alt=""><span>PRISME</span></a>
+    <nav aria-label="Navigation principale">
+      <a href=".././#installation">Installation</a>
+      <a href="../wiki.html">Wiki</a>
+      <a class="nav-download" href=".././#telechargements">Télécharger <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+  <main id="contenu">
+    <header class="wiki-hero">
+      <div class="wrap">
+        <p class="platforms"><a href="../wiki.html">Wiki</a></p>
+        <h1>Plugin</h1>
+        <p>Configurer les métadonnées, l’identification et les tâches planifiées.</p>
+      </div>
+    </header>
+    <div class="wrap wiki-layout">
+      <aside class="wiki-aside"><nav class="wiki-toc" aria-label="Chapitres du wiki"><h2>Chapitres</h2><ul><li><a href="../wiki/presentation.html">Présentation</a></li><li><a href="../wiki/installation.html">Installation</a></li><li><a href="../wiki/administration.html">Administration</a></li><li><a href="../wiki/plugin.html" aria-current="page">Plugin</a></li><li><a href="../wiki/applis.html">Applis</a></li><li><a href="../wiki/depannage.html">Dépannage</a></li></ul></nav><nav class="wiki-toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ul><li><a href="#cles-api">Clés API</a></li><li><a href="#langue">Langue</a></li><li><a href="#champs-a-completer">Champs à compléter</a></li><li><a href="#identification-2-4-0">Identification (2.4.0)</a></li><li><a href="#genres-et-public-des-films-2-4-0">Genres et public des films (2.4.0)</a></li><li><a href="#episodes">Épisodes</a></li><li><a href="#fonctionnement">Fonctionnement</a></li><li><a href="#taches-planifiees-prisme">Tâches planifiées Prisme</a></li></ul></nav></aside>
+      <article class="wiki-content">
+<p>Accès : Administration &gt; Prisme &gt; <strong>Métadonnées automatiques</strong> (ou Avancé &gt; Extensions &gt; Prisme Métadonnées).</p>
+<p><strong>En-tête</strong> : « Complète les fiches à partir de TMDb, OMDb et Wikipédia ; Gemini rédige ce qui manque. Seuls les
+champs vides ou restés en anglais sont modifiés, jamais un champ verrouillé. »</p>
+<h2 id="cles-api">Clés API</h2>
+<p>Clé Gemini, Modèle Gemini (défaut <code>gemini-flash-lite-latest</code>), Clé TMDb (v3), Clé OMDb. Mêmes clés que la page
+« Clés de services ».</p>
+<h2 id="langue">Langue</h2>
+<div class="wiki-table" role="region" aria-label="Tableau de référence" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Réglage</th>
+<th scope="col">Défaut</th>
+<th scope="col">Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Langue (code)</td>
+<td><code>fr</code></td>
+<td>Langue des textes complétés.</td>
+</tr>
+<tr>
+<td>Pays (code, pour la classification)</td>
+<td><code>FR</code></td>
+<td>Pays de la classification d'âge (format « FR-12 »).</td>
+</tr>
+<tr>
+<td>Traduire aussi ce qui est déjà rempli en anglais (résumés, genres, tags, titres d'épisodes)</td>
+<td>activé</td>
+<td>Sinon, seuls les champs vides sont complétés.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="champs-a-completer">Champs à compléter</h2>
+<div class="wiki-table" role="region" aria-label="Tableau de référence" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Réglage</th>
+<th scope="col">Défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Résumé (manquant ou en anglais)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td>Tags d'ambiance et de thème</td>
+<td>activé</td>
+</tr>
+<tr>
+<td>Nombre maximal de tags ajoutés</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Genres (si aucun)</td>
+<td>activé</td>
+</tr>
+<tr>
+<td>Classification d'âge du pays</td>
+<td>activé</td>
+</tr>
+<tr>
+<td>Titre traduit</td>
+<td>activé</td>
+</tr>
+<tr>
+<td>Slogan</td>
+<td>activé</td>
+</tr>
+<tr>
+<td>Note IMDb comme note du public</td>
+<td>activé</td>
+</tr>
+<tr>
+<td>Rotten Tomatoes comme note critique</td>
+<td>activé</td>
+</tr>
+</tbody>
+</table></div>
+<p>La note Rotten Tomatoes (via OMDb) s'affiche sur les fiches TV et Mobile : tomate rouge si « frais » (60 % et plus),
+éclaboussure verte sinon.</p>
+<h2 id="identification-2-4-0">Identification (2.4.0)</h2>
+<p><strong>Retrouver le film ou la série d'après le nom du fichier et la durée</strong> (activé par défaut). Voir <a href="administration-identification.html">Identification</a>.</p>
+<h2 id="genres-et-public-des-films-2-4-0">Genres et public des films (2.4.0)</h2>
+<p><strong>Remplacer les genres par la liste Prisme et indiquer le public</strong> (activé par défaut).</p>
+<ul>
+<li>
+<p>Les genres de chaque <strong>film</strong> sont remplacés par une liste fixe, toujours écrite pareil, quelle que soit la source
+(TMDb en français ou en anglais, IMDb, fichier NFO) :
+Action, Aventure, Animation, Biopic, Comédie, Comédie musicale, Documentaire, Drame, Fantastique, Guerre,
+Historique, Horreur, Musique, Policier, Romance, Science-fiction, Sport, Thriller, Western.</p>
+</li>
+<li>
+<p>Exemples de correspondances : « Sci-Fi », « Science Fiction » → Science-fiction ; « Sci-Fi &amp; Fantasy » →
+Science-fiction <strong>et</strong> Fantastique ; « Crime » → Policier ; « Mystère » → Thriller ; « Biography » → Biopic.</p>
+</li>
+<li>
+<p>Retirés : « Familial » et « Enfants » (c'est le public), « Téléfilm » (c'est un format).</p>
+</li>
+<li>
+<p>Certains mots-clés TMDb ajoutent un genre absent chez TMDb : biography → Biopic, musical → Comédie musicale,
+sports → Sport ; un film de concert → Documentaire et Musique.</p>
+</li>
+<li>
+<p><strong>Documentaires</strong> : « Musique » est gardé (un documentaire sur Oasis → Documentaire, Musique) et « Biopic » n'est
+jamais ajouté. Sur une fiction, « Musique » est retiré (Bohemian Rhapsody → Biopic, Drame).</p>
+</li>
+<li>
+<p><strong>Public</strong> : une étiquette (tag) par film :</p>
+<div class="wiki-table" role="region" aria-label="Tableau de référence" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Étiquette</th>
+<th scope="col">Règle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Adultes</strong></td>
+<td>Classification 16 ans et plus (FR-16, FR-18, R, NC-17, TV-MA…).</td>
+</tr>
+<tr>
+<td><strong>Adolescents</strong></td>
+<td>Classification 12 à 15 ans (FR-12, PG-13, TV-14…).</td>
+</tr>
+<tr>
+<td><strong>Enfants</strong></td>
+<td>Film familial, ou film d'animation sans limite d'âge.</td>
+</tr>
+<tr>
+<td><strong>Tous publics</strong></td>
+<td>Autre film sans limite d'âge.</td>
+</tr>
+<tr>
+<td><em>(aucune)</em></td>
+<td>Ni classification ni indice.</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Seule l'étiquette posée par Prisme change ; les étiquettes saisies à la main restent. Un champ <strong>verrouillé</strong>
+(genres ou étiquettes) n'est jamais modifié.</p>
+</li>
+<li>
+<p>Appliqué à chaque actualisation des métadonnées, après TMDb. Pour les films déjà présents : tâche
+« Uniformiser les genres et le public des films ».</p>
+</li>
+<li>
+<p>Les séries ne sont pas concernées.</p>
+</li>
+</ul>
+<h2 id="episodes">Épisodes</h2>
+<div class="wiki-table" role="region" aria-label="Tableau de référence" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Réglage</th>
+<th scope="col">Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retrouver numéro, titre et résumé des épisodes mal identifiés</td>
+<td>Corrige les épisodes reconnus de travers.</td>
+</tr>
+<tr>
+<td>Reconnaître l'épisode par le titre dans le nom du fichier</td>
+<td>Quand le fichier contient le titre de l'épisode.</td>
+</tr>
+<tr>
+<td>En dernier recours, par la durée (si un seul épisode de la saison correspond)</td>
+<td>Dernière méthode, la moins sûre.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fonctionnement">Fonctionnement</h2>
+<div class="wiki-table" role="region" aria-label="Tableau de référence" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Réglage</th>
+<th scope="col">Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compléter automatiquement à chaque actualisation des métadonnées</td>
+<td>Prisme passe sur chaque nouvelle fiche.</td>
+</tr>
+<tr>
+<td>Relancer Prisme quand j'actualise un élément à la main (menu ⋮ &gt; Actualiser les métadonnées)</td>
+<td>Retraite la fiche même déjà complétée.</td>
+</tr>
+<tr>
+<td>Utiliser Wikipédia comme source</td>
+<td>Source supplémentaire d'informations, en plus de TMDb et OMDb.</td>
+</tr>
+<tr>
+<td>Pause entre deux éléments (ms, tâche planifiée)</td>
+<td>Ralentit les tâches pour ménager les services (défaut 1 500 ms).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bouton <strong>Enregistrer</strong> en bas de page. Rappel : « Pour traiter toute la bibliothèque : Tableau de bord &gt; Tâches
+planifiées &gt; Prisme. »</p>
+<h2 id="taches-planifiees-prisme">Tâches planifiées Prisme</h2>
+<p>Administration &gt; Système &gt; <strong>Tâches planifiées</strong>, catégorie <strong>Prisme</strong> :</p>
+<div class="wiki-table" role="region" aria-label="Tableau de référence" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tâche</th>
+<th scope="col">Déclenchement par défaut</th>
+<th scope="col">Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compléter les métadonnées</strong></td>
+<td>Chaque jour à 3 h</td>
+<td>Complète résumés, tags, classification, titre, slogan et notes des films et séries, et corrige les épisodes mal identifiés. Ne repasse pas sur ce qui est déjà complété.</td>
+</tr>
+<tr>
+<td><strong>Recompléter toutes les métadonnées</strong></td>
+<td>Manuel</td>
+<td>Retraite tous les films et séries, même déjà complétés. Les champs verrouillés restent intacts.</td>
+</tr>
+<tr>
+<td><strong>Vérifier l'identification des films et séries</strong> <em>(2.4.0)</em></td>
+<td>Chaque jour à 4 h</td>
+<td>Compare nom de fichier et durée aux fiches TMDb ; identifie les titres inconnus ; liste les doutes (page Identification).</td>
+</tr>
+<tr>
+<td><strong>Uniformiser les genres et le public des films</strong> <em>(2.4.0)</em></td>
+<td>Manuel</td>
+<td>Applique la liste de genres et l'étiquette de public aux films déjà présents. À lancer une fois après la mise à jour.</td>
+</tr>
+</tbody>
+</table></div>
+<p>La carte « Médiathèque » de l'État du serveur lance aussi la complétion (bouton <strong>Compléter</strong>).</p>
+
+
+      </article>
+    </div>
+  </main>
+  <footer class="wrap footer"><a href=".././">Retour à Prisme</a><a href=".././#sources">Sources et licences</a><a href="https://github.com/Totocabal/prisme">Code source et assistance sur GitHub ↗</a></footer>
+</body>
+</html>
