@@ -1,0 +1,22 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+/captures/
+.kotlin/
+
+# APK : les anciens (avant 0.8.0) contiennent la clé Gemini
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Fichiers régénérables ou lourds, gardés sur le disque seulement
+__pycache__/
+.codex-attachments/
+output/**/*.png
+output/**/*.mp4
+output/**/*.log
+output/**/derniere-interface.xml

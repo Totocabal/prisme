@@ -1,0 +1,131 @@
+@use 'sass:string';
+
+$icons: (
+    'movie, local_movies, theaters': 'films',
+    'tv': 'shows',
+    'search': 'search',
+    'settings, tune': 'settings',
+    'play_arrow, play, play_circle_filled': 'play',
+    'pause': 'pause',
+    'replay, restart_alt': 'restart',
+    'skip_previous': 'skip-back',
+    'skip_next': 'skip-forward',
+    'audiotrack, volume_up': 'audio',
+    'closed_caption, subtitles': 'subtitles',
+    'text_fields, format_size': 'appearance',
+    'speed': 'speed',
+    'arrow_forward': 'arrow',
+    'check, done': 'check',
+    'add': 'plus',
+    'person': 'profile'
+);
+
+// Les glyphes d'origine restent disponibles en mode contraste forcé.
+@mixin prisme-icon($asset) {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: top;
+    background: center / contain no-repeat url('../assets/prisme/icons/#{$asset}.svg');
+    content: '';
+}
+
+@media not (forced-colors: active) {
+    @each $names, $asset in $icons {
+        @each $name in string.split($names, ', ') {
+            .material-icons[class].#{$name}::before {
+                @include prisme-icon($asset);
+            }
+        }
+    }
+
+    .material-icons.star_outline:is(.navMenuOptionIcon, .cardImageIcon, .homeLibraryIcon, .prismeLibraryIcon)::before {
+        @include prisme-icon('youth');
+    }
+
+    .material-icons.check_box_outline_blank.prismeUnwatched::before {
+        @include prisme-icon('unwatched');
+    }
+
+    [dir='rtl'] .material-icons.arrow_forward::before {
+        transform: scaleX(-1);
+    }
+
+    .prismeSpotlight-play .play_arrow::before,
+    .itemDetailPage .btnPlay .play_arrow::before,
+    .btnPlayOrResume .material-icons::before {
+        filter: brightness(0.25);
+    }
+}
+
+// Pictos des menus, posés par le composant PrismeIcon : un nom = un fichier.
+$prisme-icon-names: (
+    'activity',
+    'admin-live-tv',
+    'api-keys',
+    'auto-metadata',
+    'backups',
+    'books',
+    'branding',
+    'dashboard',
+    'devices',
+    'dvr',
+    'expand',
+    'favorites',
+    'films',
+    'folder',
+    'general',
+    'home',
+    'image-missing',
+    'kodi',
+    'libraries',
+    'live-tv',
+    'logs',
+    'metadata-editor',
+    'metadata-language',
+    'mixed',
+    'music',
+    'music-videos',
+    'network',
+    'photos',
+    'playlists',
+    'plugin-page',
+    'plugins',
+    'presentation',
+    'previews',
+    'recommendations',
+    'resume',
+    'review',
+    'sagas',
+    'sagas-recent',
+    'search',
+    'server-status',
+    'service-keys',
+    'settings',
+    'shows',
+    'streaming',
+    'tasks',
+    'trailers',
+    'transcoding',
+    'users',
+    'youth'
+);
+
+.prismeIcon {
+    display: inline-block;
+    flex: none;
+    width: var(--prisme-icon-size, 1.25rem);
+    height: var(--prisme-icon-size, 1.25rem);
+    background: center / contain no-repeat;
+}
+
+@each $name in $prisme-icon-names {
+    .prismeIcon-#{$name} {
+        background-image: url('../assets/prisme/icons/#{$name}.svg');
+    }
+}
+
+// « Avancé » ouvert : le même chevron, retourné.
+.prismeIconFlip {
+    transform: rotate(180deg);
+}

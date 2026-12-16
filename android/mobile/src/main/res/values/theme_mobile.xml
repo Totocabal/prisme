@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PrismeMobile" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#10131C</item>
+        <item name="android:colorAccent">#C5CDFF</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

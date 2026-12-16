@@ -1,0 +1,690 @@
+@use 'prisme-icons';
+
+@each $weight in 350, 400, 500, 600 {
+    @font-face {
+        font-family: 'Prisme Manrope';
+        font-style: normal;
+        font-weight: $weight;
+        font-display: swap;
+        src: url('../assets/prisme/fonts/manrope_#{$weight}.ttf') format('truetype');
+    }
+}
+
+:root {
+    --prisme-bg: #11141c;
+    --prisme-surface: #1e2638;
+    --prisme-rule: #323b51;
+    --prisme-accent: #ccd7fb;
+    --prisme-focus: #f0f3ff;
+    --prisme-muted: #bfc8d8;
+    --prisme-font: 'Prisme Manrope', 'Manrope', 'Noto Sans', sans-serif;
+    --prisme-mark: url('../assets/prisme/logo.svg');
+}
+
+body:not(.transparentDocument),
+button,
+input,
+select,
+textarea {
+    font-family: var(--prisme-font);
+}
+
+.splashLogo.splashLogo {
+    width: clamp(4.5rem, 12vw, 8rem);
+    background-image: var(--prisme-mark);
+}
+
+.skinHeader .pageTitleWithDefaultLogo.pageTitleWithLogo,
+.prismeWordmark {
+    box-sizing: border-box;
+    width: auto;
+    padding-inline-start: 2rem;
+    color: var(--prisme-focus);
+    background-image: var(--prisme-mark);
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 1.65rem;
+    font-family: var(--prisme-font);
+    // Mot-symbole de Prisme TV et Mobile : capitales fines et espacées après le Faisceau.
+    font-weight: 350;
+    letter-spacing: 0.16em;
+}
+
+.skinHeader .pageTitleWithDefaultLogo.pageTitleWithLogo {
+    min-width: max-content;
+    min-height: 1.65rem;
+    font-size: 1.28rem;
+
+    &::after {
+        content: 'PRISME';
+    }
+}
+
+.prismeWordmark {
+    display: block;
+    margin: 1.5rem 1.2rem 1.4rem;
+    padding-inline-start: 2.35rem;
+    font-size: 1.22rem;
+    line-height: 1.65rem;
+    text-decoration: none;
+}
+
+.prismeWordmark:focus-visible,
+.navMenuOption:focus-visible,
+.detailButton:focus-visible,
+#videoOsdPage button:focus-visible {
+    outline: 2px solid var(--prisme-accent);
+    outline-offset: 2px;
+}
+
+[dir='rtl'] {
+    .skinHeader .pageTitleWithDefaultLogo.pageTitleWithLogo,
+    .prismeWordmark {
+        background-position: right center;
+    }
+}
+
+// Jellyfin fixe le bandeau du titre à 7,2em : un logo, un titre original et une ligne d'infos qui passe
+// à la ligne (« Se terminera à… ») en débordaient et recouvraient « Vidéo / Audio ». Il grandit désormais avec eux.
+.layout-desktop .itemDetailPage .detailRibbon {
+    height: auto;
+    min-height: 7.2em;
+    padding-block: 0.75rem;
+}
+
+// L'affiche flottait au-dessus du bandeau : un bandeau plus haut que prévu passait alors à côté d'elle et
+// rétrécissait la colonne du titre. Positionnée en absolu au même endroit, elle n'écarte plus rien.
+.layout-desktop .itemDetailPage .detailImageContainer {
+    position: relative;
+}
+
+.layout-desktop .itemDetailPage .detailImageContainer .card {
+    position: absolute;
+    float: none;
+    margin-bottom: 0;
+}
+
+html[data-theme='dark'] {
+    .mainDrawer-scrollContainer {
+        background: linear-gradient(180deg, #2c3350, #1a2133 39%, var(--prisme-bg));
+    }
+
+    // Lignes du menu de Prisme TV : picto et libellé, rubrique choisie en dégradé avec un trait,
+    // survol ou focus en clair. La taille ne change jamais.
+    .navMenuOption {
+        box-sizing: border-box;
+        min-height: 2.75rem;
+        margin: 0.2rem 0.75rem;
+        padding: 0.5rem 0.8rem;
+        border: 1px solid transparent;
+        border-radius: 0.4rem;
+        color: var(--prisme-muted);
+    }
+
+    .navMenuOptionIcon {
+        margin-inline-end: 0.7rem;
+        font-size: 1.25rem;
+    }
+
+    .navMenuOption-selected {
+        border-color: var(--prisme-rule);
+        color: var(--prisme-focus);
+        background: linear-gradient(90deg, #384569, #20283d);
+        box-shadow: inset 2px 0 var(--prisme-accent);
+        font-weight: 600;
+    }
+
+    .navMenuOption:is(:hover, :focus-visible) {
+        border-color: var(--prisme-focus);
+        outline: none;
+        color: var(--prisme-bg);
+        background: var(--prisme-focus);
+        box-shadow: none;
+
+        .navMenuOptionIcon::before {
+            filter: brightness(0.25);
+        }
+    }
+
+    .mainDrawer .sidebarHeader {
+        margin: 1.1rem 1.2rem 0.35rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--prisme-rule);
+        color: var(--prisme-muted);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    &[dir='rtl'] .navMenuOption-selected {
+        box-shadow: inset -2px 0 var(--prisme-accent);
+    }
+
+    .emby-tab-button-active {
+        color: var(--prisme-focus);
+        box-shadow: inset 0 -2px var(--prisme-accent);
+    }
+
+    .emby-input,
+    .emby-select,
+    .emby-textarea {
+        border-radius: 0.55rem;
+    }
+
+    .backgroundContainer.withBackdrop {
+        background: linear-gradient(135deg, rgb(17 20 28 / 0.92), rgb(17 20 28 / 0.32));
+    }
+
+    .visualCardBox,
+    .paperList,
+    .formDialog,
+    .actionSheet {
+        border: 1px solid var(--prisme-rule);
+        border-radius: 0.85rem;
+    }
+
+    .formDialogHeader:not(.formDialogHeader-clear) {
+        background: var(--prisme-bg);
+    }
+
+    // Ce bandeau recouvre le formulaire qui défile : il doit rester opaque, même si un CSS
+    // personnalisé du serveur rend les fenêtres translucides (d'où le !important).
+    &:not(.layout-tv) .formDialogFooter:not(.formDialogFooter-clear) {
+        border-top: 1px solid var(--prisme-rule);
+        border-radius: 0 0 0.8rem 0.8rem;
+        background: var(--prisme-bg) !important;
+    }
+
+    .itemDetailPage .detailRibbon {
+        background: linear-gradient(90deg, rgb(23 28 42 / 0.93), rgb(23 28 42 / 0.74));
+    }
+
+    // Sans cet espace, les boutons encadrés se touchent et leurs traits se doublent.
+    .itemDetailPage .mainDetailButtons {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    // Boutons de la fiche film de Prisme TV : dégradé sombre, clair au survol ou au focus.
+    .itemDetailPage .detailButton,
+    .btnPlayOrResume {
+        border: 1px solid var(--prisme-rule);
+        border-radius: 0.55rem;
+        background: linear-gradient(#303d5e, var(--prisme-surface));
+    }
+
+    .itemDetailPage .detailButton:is(:hover, :focus-visible) {
+        border-color: var(--prisme-focus);
+        color: var(--prisme-bg);
+        background: linear-gradient(#fafbff, var(--prisme-accent));
+
+        .material-icons::before {
+            filter: brightness(0.25);
+        }
+    }
+
+    .itemDetailPage .btnPlay,
+    .btnPlayOrResume,
+    .button-submit {
+        border-color: transparent;
+        color: var(--prisme-bg);
+        background: linear-gradient(#fafbff, var(--prisme-accent));
+    }
+}
+
+.itemDetailPage .itemName {
+    font-weight: 350;
+    letter-spacing: -0.04em;
+}
+
+.itemDetailPage .detailImageContainer .cardScalable {
+    border-radius: 0.85rem;
+    overflow: hidden;
+}
+
+.itemDetailPage .overview {
+    max-width: 70ch;
+    line-height: 1.55;
+}
+
+.prismeTitleLogo:not([hidden]) {
+    display: block;
+    width: auto;
+    max-width: min(100%, 22rem);
+    max-height: 7rem;
+    margin-block: 0.3rem;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.prismeVideoTitleLogo:not([hidden]) {
+    width: auto;
+    max-width: min(40vw, 12rem);
+    max-height: 2rem;
+    object-fit: contain;
+}
+
+// Au survol, la couverture se floute au lieu de s'assombrir : les boutons restent nets par-dessus.
+.cardOverlayContainer {
+    background: transparent;
+    backdrop-filter: blur(6px);
+}
+
+// Le trait est dessiné dans l’image, à l’intérieur de la zone du carrousel.
+.itemsContainer .card:is(:hover, :focus, :focus-within) > .cardBox {
+    transform: none;
+    box-shadow: none;
+}
+
+.itemsContainer .card:is(:hover, :focus, :focus-within) > .cardBox > .cardScalable::after {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 2px var(--prisme-accent);
+    pointer-events: none;
+    content: '';
+}
+
+.prismeSagaCard,
+.prismeSagaListItem {
+    color: inherit;
+    text-decoration: none;
+}
+
+.prismeSagaArtwork {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.prismeSagaLabel {
+    position: absolute;
+    inset-block-end: 0.5rem;
+    inset-inline-start: 0.5rem;
+    padding: 0.28em 0.55em;
+    border-radius: 0.35rem;
+    color: var(--prisme-focus);
+    background: rgb(17 20 28 / 0.92);
+    font-size: 0.8em;
+}
+
+.prismeLibraryMore {
+    display: flex;
+    justify-content: center;
+    margin-block: 1rem;
+}
+
+#loginPage {
+    color: var(--prisme-focus);
+
+    .manualLoginForm {
+        box-sizing: border-box;
+        max-width: 28rem;
+        padding: clamp(1.05rem, 4vw, 2rem);
+        border: 1px solid var(--prisme-rule);
+        border-radius: 0.95rem;
+        background: rgb(23 28 42 / 0.92);
+
+        &::before {
+            display: block;
+            height: 3.1rem;
+            margin-bottom: 0.6rem;
+            background: center / contain no-repeat var(--prisme-mark);
+            content: '';
+        }
+    }
+
+    .readOnlyContent {
+        max-width: 28rem;
+    }
+}
+
+#searchPage .searchFieldsInner {
+    box-sizing: border-box;
+    max-width: 46rem;
+    padding: 0.7rem 0.95rem;
+    border: 1px solid var(--prisme-rule);
+    border-radius: 0.8rem;
+    background: var(--prisme-surface);
+}
+
+#searchPage .searchfields-icon {
+    align-self: center;
+    margin: 0;
+    margin-inline-end: 0.6rem;
+    color: var(--prisme-accent);
+}
+
+.videoOsdBottom.videoOsdBottom-maincontrols {
+    background: linear-gradient(to top, rgb(8 10 16 / 0.96), rgb(8 10 16 / 0));
+}
+
+#videoOsdPage .osdControls .paper-icon-button-light {
+    border-radius: 0.55rem;
+}
+
+#videoOsdPage .osdControls .btnPause {
+    box-shadow: inset 0 0 0 1px rgb(204 215 251 / 0.28);
+    background: rgb(54 69 104 / 0.72);
+}
+
+// Comme sur Prisme TV, le menu reste ouvert à gauche dès que l'écran est assez large.
+$prisme-sidebar-width: 15rem;
+
+@media all and (min-width: 64em) {
+    html:not(.layout-tv) .prismeLegacySidebar {
+        .mainDrawer {
+            z-index: 2 !important;
+            top: 0 !important;
+            width: $prisme-sidebar-width !important;
+            transform: none !important;
+            box-shadow: none !important;
+            border-inline-end: 1px solid var(--prisme-rule);
+            inset-inline-start: 0 !important;
+        }
+
+        .tmla-mask,
+        .mainDrawerButton {
+            display: none !important;
+        }
+
+        .skinHeader {
+            inset-inline-start: $prisme-sidebar-width;
+            width: auto;
+        }
+
+        // Le Faisceau est déjà dans le menu : l'en-tête n'a pas à le répéter.
+        .skinHeader .pageTitleWithDefaultLogo.pageTitleWithLogo {
+            display: none;
+        }
+
+        .skinBody,
+        .backdropContainer,
+        .backgroundContainer {
+            margin-inline-start: $prisme-sidebar-width;
+        }
+    }
+}
+
+// Barre latérale de la mise en page moderne, dessinée comme celle de Prisme TV.
+.MuiDrawer-paper:has(> .prismeNav) {
+    border-inline-end: 1px solid var(--prisme-rule);
+    background: linear-gradient(180deg, #2c3350, #1a2133 39%, var(--prisme-bg));
+}
+
+.prismeNav {
+    .prismeWordmark {
+        margin-block-end: 1.6rem;
+    }
+
+    .MuiList-root {
+        padding-inline: var(--prisme-nav-list-pad, 0.75rem);
+    }
+
+    .MuiDivider-root {
+        margin: 0.9rem 1.2rem;
+        border-color: var(--prisme-rule);
+    }
+
+    .MuiListItemButton-root {
+        box-sizing: border-box;
+        min-height: 2.75rem;
+        margin-block: 0.15rem;
+        padding: 0.35rem var(--prisme-nav-row-pad, 0.8rem);
+        border: 1px solid transparent;
+        border-radius: 0.4rem;
+        color: var(--prisme-muted);
+    }
+
+    .MuiListItemIcon-root {
+        min-width: var(--prisme-nav-icon, 2.1rem);
+        color: inherit;
+    }
+
+    .MuiListItemIcon-root .material-icons,
+    .MuiListItemIcon-root .MuiSvgIcon-root {
+        font-size: 1.25rem;
+    }
+
+    .MuiListItemText-primary {
+        overflow: hidden;
+        font-size: var(--prisme-nav-text, 0.95rem);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    // Rubrique affichée : dégradé et trait d'accent, comme sur la TV.
+    .MuiListItemButton-root.Mui-selected {
+        border-color: var(--prisme-rule);
+        color: var(--prisme-focus);
+        background: linear-gradient(90deg, #384569, #20283d);
+        box-shadow: inset 2px 0 var(--prisme-accent);
+
+        .MuiListItemText-primary {
+            font-weight: 600;
+        }
+    }
+
+    // Survol ou focus clavier : la ligne s'éclaire, sans changer de taille.
+    .MuiListItemButton-root:is(:hover, .Mui-focusVisible) {
+        border-color: var(--prisme-focus);
+        color: var(--prisme-bg);
+        background: var(--prisme-focus);
+        box-shadow: none;
+
+        // Sans rapport avec les boutons de la fiche : seul l'ordre de la feuille diffère.
+        // stylelint-disable-next-line no-descending-specificity
+        .material-icons::before,
+        .prismeIcon {
+            filter: brightness(0.25);
+        }
+    }
+
+    [dir='rtl'] & .MuiListItemButton-root.Mui-selected {
+        box-shadow: inset -2px 0 var(--prisme-accent);
+    }
+}
+
+// Menu de l'administration : mêmes lignes, avec des titres de groupe discrets.
+.prismeAdminNav {
+    padding-block-end: 1.5rem;
+
+    // Plus de lignes que sur l'accueil : un peu plus serrées pour que les libellés tiennent en entier.
+    --prisme-nav-list-pad: 0.5rem;
+    --prisme-nav-row-pad: 0.65rem;
+    --prisme-nav-icon: 1.9rem;
+    --prisme-nav-text: 0.875rem;
+
+    // Un groupe sans titre (Utilisateurs) se détache du groupe précédent.
+    > .MuiList-root:not(:first-of-type, :has(.MuiListSubheader-root, .prismeNavToggle)) {
+        margin-block-start: 0.9rem;
+    }
+
+    .prismeWordmark {
+        margin-block-end: 0.2rem;
+    }
+
+    .prismeNavCaption {
+        margin: 0 1.2rem 1.1rem;
+        padding-inline-start: 2.35rem;
+        color: var(--prisme-muted);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .MuiListSubheader-root {
+        position: static;
+        padding: 1rem 0.8rem 0.3rem;
+        color: var(--prisme-muted);
+        background: transparent;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        line-height: 1.4;
+        text-transform: uppercase;
+    }
+
+    .MuiListItemButton-root.prismeNavToggle {
+        margin-block-start: 0.8rem;
+
+        .MuiListItemText-primary {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+    }
+}
+
+// Assistant : étape « Services facultatifs ».
+.prismeWizardService {
+    margin-block: 1.6rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--prisme-rule);
+    border-radius: 0.5rem;
+
+    h2 {
+        margin: 0 0 0.4rem;
+    }
+
+    .button-link {
+        display: inline-block;
+        margin-block: 0.5rem 0.2rem;
+        padding: 0;
+    }
+}
+
+.prismeWizardKeyRow {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-end;
+
+    .inputContainer {
+        flex: 1;
+        margin-block-end: 0;
+    }
+
+    .prismeWizardTest {
+        flex: none;
+        margin: 0;
+    }
+}
+
+.prismeWizardResult {
+    min-height: 1.4em;
+
+    // Doublé pour passer devant la couleur de .fieldDescription.
+    &.prismeWizardResult-ok.prismeWizardResult-ok {
+        color: #7fd39a;
+    }
+
+    &.prismeWizardResult-error.prismeWizardResult-error {
+        color: #ff8a80;
+    }
+}
+
+// « À corriger » : une ligne par fiche, vignette d'affiche à gauche.
+.prismeReviewThumb {
+    --prisme-icon-size: 1.6rem;
+
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    width: 2.6rem;
+    height: 3.9rem;
+    border-radius: 0.3rem;
+    color: var(--prisme-muted);
+    background: #20283d;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+// « Identification » : propositions côte à côte, affiche à gauche ; nom du fichier en police fixe.
+.prismeIdentifyGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 0.75rem;
+}
+
+.prismeIdentifyProposal {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.75rem;
+}
+
+.prismeIdentifyPoster.prismeIdentifyPoster {
+    width: 4rem;
+    height: 6rem;
+}
+
+.prismeIdentifyFile {
+    overflow-wrap: anywhere;
+    font-family: ui-monospace, Menlo, monospace;
+    opacity: 0.8;
+}
+
+// « État du serveur » : cinq cartes de même hauteur, qui passent à la ligne sur un écran étroit.
+.prismeStatusGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+    gap: 1.25rem;
+    margin-block-end: 1.75rem;
+}
+
+.prismeStatusCard {
+    min-width: 0;
+
+    .MuiLink-root h2 {
+        font-size: 1rem;
+        font-weight: 600;
+    }
+}
+
+// Note Rotten Tomatoes : mêmes pictos que les apps TV et Mobile.
+.mediaInfoCriticRating.mediaInfoCriticRatingFresh {
+    background-image: url('../assets/prisme/icons/critic-fresh.svg');
+}
+
+.mediaInfoCriticRating.mediaInfoCriticRatingRotten {
+    background-image: url('../assets/prisme/icons/critic-rotten.svg');
+}
+
+// Administration > Catégories : poignée de glisser-déposer et grille de pictos.
+.prismeCategoryHandle {
+    display: flex;
+    color: var(--prisme-muted);
+    cursor: grab;
+    touch-action: none;
+}
+
+.prismeCategoryRow.sortable-ghost {
+    opacity: 0.4;
+}
+
+.prismeCategoryIcons {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-block-start: 0.6rem;
+
+    .MuiToggleButton-root {
+        padding: 0.55rem;
+        border: 1px solid var(--prisme-rule);
+        border-radius: 0.45rem;
+    }
+
+    .MuiToggleButton-root.Mui-selected {
+        border-color: var(--prisme-accent);
+        background: linear-gradient(90deg, #384569, #20283d);
+    }
+}

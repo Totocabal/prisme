@@ -1,0 +1,37 @@
+/* Import the base theme */
+@use '../_base/theme' with (
+    $appBar-gradient: linear-gradient(180deg, #242c44, #171c2a),
+    $card-borderRadius: 10px,
+    $filledInput-bg: #1e2638,
+    $filledInput-borderColor: #323b51
+);
+
+/* Card background color variants */
+.defaultCardBackground1 {
+    background-color: #26304a;
+}
+
+.defaultCardBackground2 {
+    background-color: #303d5e;
+}
+
+.defaultCardBackground3 {
+    background-color: #33324d;
+}
+
+.defaultCardBackground4 {
+    background-color: #20283d;
+}
+
+.defaultCardBackground5 {
+    background-color: #364568;
+}
+
+/* Detail ribbon on item details pages */
+.detailRibbon {
+    background: rgba(var(--jf-palette-background-paperChannel, 32 32 32) / 0.8);
+
+    .layout-tv & {
+        background: none;
+    }
+}

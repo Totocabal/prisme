@@ -1,0 +1,196 @@
+.prismeSpotlight {
+    --spotlight-background: var(--prisme-bg, #11141c);
+
+    position: relative;
+    isolation: isolate;
+    margin-bottom: 1.35rem;
+    overflow: hidden;
+    color: var(--prisme-focus, #f0f3ff);
+    background: var(--spotlight-background);
+
+    &::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background:
+            linear-gradient(to top, var(--spotlight-background), transparent 82%),
+            linear-gradient(to right, var(--spotlight-background) 4%, transparent 92%);
+        content: '';
+    }
+
+    a,
+    a:visited {
+        color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid var(--prisme-accent, #ccd7fb);
+        outline-offset: 4px;
+    }
+
+    h2 {
+        margin: 0;
+        font-size: clamp(1.9rem, 5vw, 4.25rem);
+        font-weight: 400;
+        line-height: 1.08;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+    }
+
+    p {
+        margin: 0.6rem 0 0;
+    }
+}
+
+.prismeSpotlight-slide {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    box-sizing: border-box;
+    min-height: clamp(20rem, 49vh, 37rem);
+    animation: prisme-spotlight-in 150ms ease-out;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+@keyframes prisme-spotlight-in {
+    from {
+        opacity: 0;
+    }
+}
+
+.prismeSpotlight-art {
+    position: absolute;
+    z-index: -2;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 33%;
+}
+
+.prismeSpotlight-content {
+    max-width: 39rem;
+    padding: 3rem clamp(1rem, 4vw, 4rem) 1.25rem;
+}
+
+.prismeSpotlight-meta {
+    color: var(--prisme-muted, #bfc8d8);
+}
+
+.prismeSpotlight-synopsis {
+    display: -webkit-box;
+    overflow: hidden;
+    line-height: 1.45;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.prismeSpotlight-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.prismeSpotlight-play,
+.prismeSpotlight-open {
+    display: inline-flex;
+    gap: 0.45em;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.35rem;
+    border: 1px solid transparent;
+    border-radius: 0.4rem;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.prismeSpotlight-play {
+    color: var(--prisme-bg, #11141c);
+    background: linear-gradient(#fafbff, var(--prisme-accent, #ccd7fb));
+}
+
+// Même bouton que « Voir la fiche » sur Prisme TV : sombre, clair au survol.
+.prismeSpotlight .prismeSpotlight-open {
+    border-color: var(--prisme-rule, #2a3350);
+    color: var(--prisme-focus, #f0f3ff);
+    background: linear-gradient(#303d5e, var(--prisme-surface, #1b2133));
+
+    &:hover {
+        color: var(--prisme-bg, #11141c);
+        background: linear-gradient(#fafbff, var(--prisme-accent, #ccd7fb));
+    }
+}
+
+.prismeSpotlight-nav {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--prisme-rule, #2a3350);
+    border-radius: 50%;
+    color: var(--prisme-focus, #f0f3ff);
+    background: rgb(17 20 28 / 0.7);
+    transform: translateY(-50%);
+    cursor: pointer;
+
+    &:hover {
+        background: var(--prisme-surface, #1b2133);
+    }
+}
+
+.prismeSpotlight-previous {
+    inset-inline-start: 0.6rem;
+}
+
+.prismeSpotlight-next {
+    inset-inline-end: 0.6rem;
+}
+
+.prismeSpotlight-dots {
+    position: absolute;
+    z-index: 1;
+    inset-block-end: 1.4rem;
+    inset-inline-end: clamp(1rem, 4vw, 4rem);
+    display: flex;
+    gap: 0.4rem;
+}
+
+// Comme les points de Prisme TV : la page affichée est un trait, les autres des points.
+.prismeSpotlight-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: rgb(240 243 255 / 0.35);
+    transition: width 150ms ease-out;
+    cursor: pointer;
+
+    &[aria-current='true'] {
+        width: 1.6rem;
+        background: var(--prisme-accent, #ccd7fb);
+    }
+}
+
+.homeSectionsContainer .verticalSection .cardText {
+    text-align: start;
+}
+
+@media (max-width: 40em) {
+    .prismeSpotlight::before {
+        background: linear-gradient(to top, var(--spotlight-background) 8%, transparent 95%);
+    }
+}

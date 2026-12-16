@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Prisme Métadonnées</title>
+</head>
+<body>
+    <div id="PrismeMetadataPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox">
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="PrismeMetadataForm">
+                    <h2 class="sectionTitle">Prisme Métadonnées</h2>
+                    <p>Complète les fiches à partir de TMDb, OMDb et Wikipédia ; Gemini rédige ce qui manque.
+                       Seuls les champs vides ou restés en anglais sont modifiés, jamais un champ verrouillé.
+                       Les clés restent sur ce serveur.</p>
+                    <p>La clé Gemini sert aussi aux recommandations de l'appli TV (« Pour toi » et « Dans le même esprit ») :
+                       des titres de la bibliothèque et l'historique du compte sont alors envoyés à Gemini.</p>
+
+                    <h3 class="sectionTitle">Clés API</h3>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="GeminiApiKey">Clé Gemini</label>
+                        <input id="GeminiApiKey" type="password" is="emby-input" autocomplete="off" />
+                        <div class="fieldDescription">aistudio.google.com &gt; Get API key</div>
+                    </div>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="GeminiModel">Modèle Gemini</label>
+                        <input id="GeminiModel" type="text" is="emby-input" />
+                        <div class="fieldDescription">Par défaut : gemini-flash-lite-latest</div>
+                    </div>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="TmdbApiKey">Clé TMDb (v3)</label>
+                        <input id="TmdbApiKey" type="password" is="emby-input" autocomplete="off" />
+                        <div class="fieldDescription">themoviedb.org &gt; Paramètres &gt; API</div>
+                    </div>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="OmdbApiKey">Clé OMDb</label>
+                        <input id="OmdbApiKey" type="password" is="emby-input" autocomplete="off" />
+                        <div class="fieldDescription">omdbapi.com &gt; API Key (offre gratuite : 1 000 requêtes par jour)</div>
+                    </div>
+
+                    <h3 class="sectionTitle">Langue</h3>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="Language">Langue (code)</label>
+                        <input id="Language" type="text" is="emby-input" />
+                    </div>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="Country">Pays (code, pour la classification)</label>
+                        <input id="Country" type="text" is="emby-input" />
+                    </div>
+
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="TranslateExisting" /><span>Traduire aussi ce qui est déjà rempli en anglais (résumés, genres, tags, titres d'épisodes)</span></label></div>
+
+                    <h3 class="sectionTitle">Champs à compléter</h3>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="FillOverview" /><span>Résumé (manquant ou en anglais)</span></label></div>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="FillTags" /><span>Tags d'ambiance et de thème</span></label></div>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="MaxNewTags">Nombre maximal de tags ajoutés</label>
+                        <input id="MaxNewTags" type="number" min="0" max="10" is="emby-input" />
+                    </div>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="FillGenres" /><span>Genres (si aucun)</span></label></div>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="FillOfficialRating" /><span>Classification d'âge du pays</span></label></div>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="FillLocalizedTitle" /><span>Titre traduit</span></label></div>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="FillTagline" /><span>Slogan</span></label></div>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="UseImdbRating" /><span>Note IMDb comme note du public</span></label></div>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="UseRottenTomatoes" /><span>Rotten Tomatoes comme note critique</span></label></div>
+
+                    <h3 class="sectionTitle">Identification</h3>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="AutoIdentify" /><span>Retrouver le film ou la série d'après le nom du fichier et la durée</span></label></div>
+                    <p class="fieldDescription">Sûr de lui, Prisme identifie le titre et Jellyfin reprend fiche et images TMDb. Dans le doute, les propositions attendent dans Administration &gt; Prisme &gt; Identification.</p>
+
+                    <h3 class="sectionTitle">Épisodes</h3>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="FixEpisodes" /><span>Retrouver numéro, titre et résumé des épisodes mal identifiés</span></label></div>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="MatchEpisodeByTitle" /><span>Reconnaître l'épisode par le titre dans le nom du fichier</span></label></div>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="MatchEpisodeByRuntime" /><span>En dernier recours, par la durée (si un seul épisode de la saison correspond)</span></label></div>
+
+                    <h3 class="sectionTitle">Fonctionnement</h3>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="RunDuringRefresh" /><span>Compléter automatiquement à chaque actualisation des métadonnées</span></label></div>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="RefreshOnManualUpdate" /><span>Relancer Prisme quand j'actualise un élément à la main (menu ⋮ &gt; Actualiser les métadonnées)</span></label></div>
+                    <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="UseWikipedia" /><span>Utiliser Wikipédia comme source</span></label></div>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="DelayBetweenItemsMs">Pause entre deux éléments (ms, tâche planifiée)</label>
+                        <input id="DelayBetweenItemsMs" type="number" min="0" is="emby-input" />
+                    </div>
+                    <p class="fieldDescription">Pour traiter toute la bibliothèque : Tableau de bord &gt; Tâches planifiées &gt; Prisme.</p>
+
+                    <div>
+                        <button is="emby-button" type="submit" class="raised button-submit block emby-button"><span>Enregistrer</span></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <script type="text/javascript">
+            (function () {
+                var pluginId = '5b0e7a1c-3f4d-4c8e-9a61-2d7f0b8c4e19';
+                var texts = ['GeminiApiKey', 'GeminiModel', 'TmdbApiKey', 'OmdbApiKey', 'Language', 'Country'];
+                var numbers = ['MaxNewTags', 'DelayBetweenItemsMs'];
+                var checks = ['FillOverview', 'FillTags', 'FillGenres', 'FillOfficialRating', 'FillLocalizedTitle', 'FillTagline',
+                    'UseImdbRating', 'UseRottenTomatoes', 'RunDuringRefresh', 'UseWikipedia',
+                    'FixEpisodes', 'MatchEpisodeByTitle', 'MatchEpisodeByRuntime', 'RefreshOnManualUpdate', 'TranslateExisting', 'AutoIdentify'];
+                var page = document.querySelector('#PrismeMetadataPage');
+                function field(id) { return page.querySelector('#' + id); }
+
+                page.addEventListener('pageshow', function () {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        texts.forEach(function (id) { field(id).value = config[id] || ''; });
+                        numbers.forEach(function (id) { field(id).value = config[id]; });
+                        checks.forEach(function (id) { field(id).checked = !!config[id]; });
+                        Dashboard.hideLoadingMsg();
+                    });
+                });
+
+                page.querySelector('#PrismeMetadataForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        texts.forEach(function (id) { config[id] = field(id).value.trim(); });
+                        numbers.forEach(function (id) { config[id] = parseInt(field(id).value, 10) || 0; });
+                        checks.forEach(function (id) { config[id] = field(id).checked; });
+                        ApiClient.updatePluginConfiguration(pluginId, config).then(function (result) {
+                            Dashboard.processPluginConfigurationUpdateResult(result);
+                        });
+                    });
+                    return false;
+                });
+            })();
+        </script>
+    </div>
+</body>
+</html>

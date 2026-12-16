@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Prisme pour Jellyfin Web
+   Thème CSS aux couleurs de l'appli TV Prisme : bleu nuit, accents lavande,
+   police Manrope, cartes arrondies, focus lumineux.
+   Installation : Tableau de bord > Général > CSS personnalisé > coller > Enregistrer.
+   Désinstallation : vider le champ et enregistrer.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+
+:root {
+  --prisme-bg: #11141c;
+  --prisme-bg-deep: #0b0e14;
+  --prisme-surface: #1e2638;
+  --prisme-surface-hi: #26304a;
+  --prisme-rule: #323b51;
+  --prisme-action: #364568;
+  --prisme-accent: #ccd7fb;
+  --prisme-focus: #f0f3ff;
+  --prisme-text: #f0f3ff;
+  --prisme-muted: #bfc8d8;
+  --prisme-radius: 10px;
+  --prisme-radius-lg: 14px;
+  --prisme-glass: rgba(17, 20, 28, 0.72);
+  --prisme-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Base ---------- */
+
+html, body, .backgroundContainer, .mainAnimatedPages, .skinBody {
+  background-color: var(--prisme-bg) !important;
+  color: var(--prisme-text);
+}
+
+body, button, input, select, textarea, .emby-button, .button-flat, h1, h2, h3, h4, .sectionTitle {
+  font-family: "Manrope", "Noto Sans", sans-serif !important;
+}
+
+/* Fond des pages de détail : on adoucit l'image d'arrière-plan */
+.backdropContainer, .backgroundContainer.withBackdrop {
+  filter: saturate(0.9);
+}
+.backgroundContainer.withBackdrop {
+  background: linear-gradient(90deg, rgba(17, 20, 28, 0.96) 0%, rgba(17, 20, 28, 0.78) 45%, rgba(17, 20, 28, 0.45) 100%) !important;
+}
+
+a, .button-link { color: var(--prisme-accent); }
+::selection { background: var(--prisme-action); color: var(--prisme-focus); }
+
+/* ---------- En-tête et menu latéral ---------- */
+
+.skinHeader, .skinHeader.semiTransparent {
+  background: linear-gradient(180deg, rgba(11, 14, 20, 0.92), rgba(11, 14, 20, 0)) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.skinHeader-withBackground, .skinHeader.noHomeButtonHeader {
+  background: rgba(11, 14, 20, 0.85) !important;
+}
+.pageTitle { font-weight: 600; letter-spacing: 0.2px; }
+
+.mainDrawer, .mainDrawer-scrollContainer {
+  background: var(--prisme-bg-deep) !important;
+  border-right: 1px solid var(--prisme-rule);
+}
+.navMenuOption {
+  border-radius: var(--prisme-radius);
+  margin: 2px 10px;
+  color: var(--prisme-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.navMenuOption:hover { background: var(--prisme-surface) !important; color: var(--prisme-text); }
+.navMenuOption-selected {
+  background: var(--prisme-action) !important;
+  color: var(--prisme-focus) !important;
+}
+.sidebarHeader { color: var(--prisme-muted); text-transform: uppercase; font-size: 0.75em; letter-spacing: 1.2px; }
+
+/* Onglets (Films, Séries, Collections…) */
+.emby-tab-button { color: var(--prisme-muted); font-weight: 500; }
+.emby-tab-button-active, .emby-tab-button.emby-button-active {
+  color: var(--prisme-focus) !important;
+  box-shadow: inset 0 -2px 0 var(--prisme-accent);
+}
+
+/* ---------- Rangées et titres de section ---------- */
+
+.sectionTitle, .sectionTitle-cards {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--prisme-text);
+}
+.sectionTitleContainer .sectionTitleTextButton .material-icons { color: var(--prisme-muted); }
+
+/* ---------- Cartes (affiches) ---------- */
+
+.cardBox, .cardScalable, .cardImageContainer, .cardContent, .cardPadder {
+  border-radius: var(--prisme-radius) !important;
+}
+.cardScalable { overflow: hidden; background: var(--prisme-surface); }
+.cardImageContainer { background-color: var(--prisme-surface) !important; }
+
+.card .cardBox {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.card:hover .cardBox, .card:focus .cardBox, .card.show-focus:focus .cardBox {
+  transform: scale(1.04);
+  box-shadow: var(--prisme-shadow), 0 0 0 2px var(--prisme-accent);
+  border-radius: var(--prisme-radius);
+}
+/* L'interface TV d'origine ajoute une bordure blanche épaisse : on la remplace par le liseré Prisme */
+.card:focus .cardBox.visualCardBox, .card.show-focus:focus .cardScalable { border: none !important; }
+
+.cardText { color: var(--prisme-text); font-weight: 500; }
+.cardText-secondary, .cardText-first + .cardText { color: var(--prisme-muted) !important; font-weight: 400; }
+
+/* Barre de progression « en cours » */
+.itemProgressBar, .cardProgressBar { background: rgba(255, 255, 255, 0.18) !important; border-radius: 4px; height: 4px; }
+.itemProgressBarForeground { background: var(--prisme-accent) !important; border-radius: 4px; }
+
+/* Pastilles « vu » et compteurs */
+.countIndicator, .playedIndicator, .indicator {
+  background: var(--prisme-action) !important;
+  color: var(--prisme-focus) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Survol des cartes (boutons lecture / menu) */
+.cardOverlayContainer { background: linear-gradient(180deg, transparent 40%, rgba(11, 14, 20, 0.85)); border-radius: var(--prisme-radius); }
+.cardOverlayButton { color: var(--prisme-focus); }
+
+/* ---------- Boutons ---------- */
+
+.emby-button.raised, .raised, .button-submit, .btnPlay.detailButton {
+  border-radius: 8px !important;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.2px;
+}
+.emby-button.raised, .raised {
+  background: linear-gradient(180deg, #303d5e, var(--prisme-surface)) !important;
+  color: var(--prisme-text) !important;
+  border: 1px solid var(--prisme-rule);
+}
+.button-submit, .emby-button.button-submit {
+  background: linear-gradient(180deg, #fafbff, var(--prisme-accent)) !important;
+  color: #11141c !important;
+  border: none;
+}
+.emby-button:focus, .raised:focus, .button-submit:focus {
+  box-shadow: 0 0 0 2px var(--prisme-accent) !important;
+  transform: scale(1.02);
+}
+
+/* Boutons de la fiche (Lire, Reprendre, Favori…) */
+.detailButton {
+  border-radius: 10px !important;
+  background: rgba(30, 38, 56, 0.75) !important;
+  border: 1px solid var(--prisme-rule);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.detailButton:hover, .detailButton:focus { background: var(--prisme-action) !important; }
+.btnPlay.detailButton, .btnResume.detailButton {
+  background: linear-gradient(180deg, #fafbff, var(--prisme-accent)) !important;
+  color: #11141c !important;
+  border: none;
+}
+
+/* ---------- Fiche film / série ---------- */
+
+.detailPagePrimaryContainer, .detailPageSecondaryContainer { background: transparent !important; }
+.itemName, .parentNameLast { font-weight: 600; letter-spacing: -0.3px; }
+.itemMiscInfo, .itemMiscInfo-primary, .itemMiscInfo-secondary { color: var(--prisme-muted); }
+.overview, .itemOverview { color: rgba(240, 243, 255, 0.86); line-height: 1.55; }
+.detailLogo { filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.6)); }
+.mediaInfoItem, .mediaInfoText {
+  background: var(--prisme-surface) !important;
+  border-radius: 6px;
+  color: var(--prisme-muted);
+}
+.starRatingContainer .starIcon { color: #f5c86b; }
+
+/* Distribution : portraits arrondis */
+.personCard .cardScalable, .personCard .cardImageContainer { border-radius: var(--prisme-radius) !important; }
+
+/* ---------- Menus, dialogues, listes déroulantes : verre dépoli ---------- */
+
+.dialog, .actionSheet, .formDialog, .focuscontainer.dialog, .dialogContainer .dialog {
+  background: var(--prisme-glass) !important;
+  backdrop-filter: blur(22px) saturate(1.1);
+  -webkit-backdrop-filter: blur(22px) saturate(1.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--prisme-radius-lg) !important;
+  box-shadow: var(--prisme-shadow);
+  color: var(--prisme-text);
+}
+.dialogBackdropOpened { background: rgba(11, 14, 20, 0.45) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.actionSheetMenuItem, .listItem { border-radius: 8px; }
+.actionSheetMenuItem:hover, .actionSheetMenuItem:focus, .listItem:hover, .listItem:focus {
+  background: var(--prisme-action) !important;
+}
+.formDialogHeader { background: transparent !important; border-bottom: 1px solid var(--prisme-rule); }
+.formDialogFooter { background: transparent !important; border-top: 1px solid var(--prisme-rule); }
+
+/* ---------- Champs de saisie ---------- */
+
+.emby-input, .emby-select, .emby-textarea, .emby-select-withcolor, input[type="text"], input[type="password"], input[type="search"] {
+  background: var(--prisme-surface) !important;
+  border: 1px solid var(--prisme-rule) !important;
+  border-radius: 8px !important;
+  color: var(--prisme-text) !important;
+}
+.emby-input:focus, .emby-select:focus, .emby-textarea:focus {
+  border-color: var(--prisme-accent) !important;
+  box-shadow: 0 0 0 2px rgba(204, 215, 251, 0.25);
+}
+.emby-checkbox:checked + span + .checkboxOutline, .emby-checkbox:checked + .checkboxLabel + .checkboxOutline {
+  background-color: var(--prisme-action) !important;
+  border-color: var(--prisme-accent) !important;
+}
+.emby-slider::-webkit-slider-thumb { background: var(--prisme-accent) !important; }
+.emby-slider-background-lower, .mdl-slider-background-lower { background: var(--prisme-accent) !important; }
+
+/* ---------- Lecteur vidéo (fondu cinéma comme sur la TV) ---------- */
+
+.videoOsdBottom {
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 43%, rgba(0, 0, 0, 0.88) 76%, #000 100%) !important;
+}
+.osdTitle, .osdTextContainer { font-weight: 600; }
+.osdTimeText, .osdMediaInfo { color: var(--prisme-muted); }
+
+/* ---------- Tableau de bord (admin) ---------- */
+
+.dashboardDocument .content-primary, .dashboardDocument .mainAnimatedPage { background: var(--prisme-bg) !important; }
+.paperList, .verticalSection-extrabottompadding .paperList, .dashboardSection .paperList {
+  background: var(--prisme-surface) !important;
+  border: 1px solid var(--prisme-rule);
+  border-radius: var(--prisme-radius-lg) !important;
+}
+.dashboardSection h2, .sectionTitle-cards { color: var(--prisme-text); }
+
+/* ---------- Barres de défilement ---------- */
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--prisme-rule); border-radius: 10px; border: 2px solid var(--prisme-bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--prisme-action); }
+* { scrollbar-color: var(--prisme-rule) transparent; }
