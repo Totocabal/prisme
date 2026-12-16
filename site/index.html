@@ -3,48 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d17">
   <title>Prisme · Votre médiathèque sur TV, Android et Mac</title>
-  <meta name="description" content="Retrouvez votre médiathèque Jellyfin avec Prisme. Téléchargez les applications Android TV, Android et le paquet macOS.">
+  <meta name="description" content="Prisme, un projet indépendant compatible avec Jellyfin. Aperçu des applications Android TV et Android, téléchargements et installation pas à pas.">
   <link rel="canonical" href="https://cabalgames.fr/prisme/">
   <link rel="icon" href="media/prisme.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="prisme.css">
+  <link rel="stylesheet" href="prisme.css?v=2">
+  <script src="prisme.js?v=2" defer></script>
 </head>
 <body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="top wrap">
     <a class="brand" href="./" aria-label="Prisme, accueil"><img src="media/prisme.svg" width="32" height="32" alt=""><span>PRISME</span></a>
-    <nav aria-label="Navigation principale"><a href="#telechargements">Téléchargements</a><a href="#installation">Installation</a><a href="https://github.com/Totocabal/prisme">Code source ↗</a></nav>
+    <nav aria-label="Navigation principale"><a href="#apercus">Aperçus</a><a href="#installation">Installation</a><a class="nav-download" href="#telechargements">Télécharger <span aria-hidden="true">↓</span></a></nav>
   </header>
   <main id="contenu">
     <section class="hero wrap" aria-labelledby="titre">
       <div class="hero-copy">
         <p class="platforms">Android TV · Android · macOS</p>
-        <h1 id="titre">Votre médiathèque,<br> <em>en grand.</em></h1>
-        <p>Retrouvez vos films et séries Jellyfin avec Prisme. Naviguez à la télécommande, reprenez sur mobile ou installez votre serveur sur Mac.</p>
-        <a class="button primary" href="#telechargements">Télécharger Prisme <span aria-hidden="true">↓</span></a>
+        <h1 id="titre">Votre médiathèque <em>en grand.</em></h1>
+        <p>Retrouvez vos films et séries sur grand écran, à la télécommande. Reprenez sur votre téléphone ou hébergez votre médiathèque sur Mac.</p>
+        <div class="actions">
+          <a class="button primary" href="#telechargements">Télécharger Prisme <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#installation">Suivre le guide <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <figure class="screens">
-        <img class="tv" src="media/television.webp" width="1360" height="765" alt="Accueil de Prisme TV avec un film mis en avant et un menu latéral">
-        <img class="mobile" src="media/mobile.webp" width="440" height="978" alt="Accueil de Prisme sur Android avec sa navigation tactile">
+      <figure class="screens" aria-label="Aperçu de Prisme TV et de Prisme Mobile avec un catalogue fictif">
+        <span class="beam" aria-hidden="true"></span>
+        <div class="television">
+          <img src="media/television.webp" width="1360" height="765" alt="Accueil de Prisme TV avec un film en vedette et un menu latéral" fetchpriority="high">
+        </div>
+        <div class="phone">
+          <img src="media/mobile.webp" width="440" height="978" alt="Accueil de Prisme sur un téléphone Android">
+        </div>
       </figure>
+      <p class="compatibility">Une interface indépendante pour votre serveur Jellyfin.</p>
     </section>
+
+    <section class="wrap section" id="apercus" aria-labelledby="titre-apercus">
+      <header class="section-title"><h2 id="titre-apercus">Prisme à l’écran</h2><p>Captures réalisées avec une médiathèque de démonstration.</p></header>
+      <div class="gallery-controls" hidden role="group" aria-label="Choisir un aperçu">
+        <button type="button" aria-controls="vue-tv" aria-pressed="true">Accueil TV</button>
+        <button type="button" aria-controls="vue-lecteur" aria-pressed="false">Lecteur TV</button>
+        <button type="button" aria-controls="vue-mobile" aria-pressed="false">Fiche sur mobile</button>
+      </div>
+      <div class="gallery">
+        <figure id="vue-tv" class="gallery-panel"><div class="gallery-frame"><img src="media/television.webp" width="1360" height="765" alt="L’accueil Films et le bouton Voir la fiche sur Android TV" loading="lazy"></div><figcaption>Parcourez vos films et séries avec la télécommande.</figcaption></figure>
+        <figure id="vue-lecteur" class="gallery-panel"><div class="gallery-frame"><img src="media/lecteur.webp" width="1360" height="765" alt="Une vidéo en pause dans le lecteur TV avec les commandes en bas de l’écran" loading="lazy"></div><figcaption>Les commandes du lecteur restent à portée de télécommande.</figcaption></figure>
+        <figure id="vue-mobile" class="gallery-panel"><div class="gallery-frame portrait"><img src="media/fiche-mobile.webp" width="480" height="1067" alt="Fiche d’un film sur mobile avec son titre, son résumé et le bouton Lire" loading="lazy"></div><figcaption>Ouvrez une fiche et lancez la lecture depuis votre téléphone.</figcaption></figure>
+      </div>
+    </section>
+
     <section class="wrap section" id="telechargements" aria-labelledby="dl">
-      <h2 id="dl">Téléchargements</h2>
+      <header class="section-title"><h2 id="dl">Téléchargements</h2><p>Choisissez le fichier qui correspond à votre appareil.</p></header>
       <div class="cards">
-        <article class="card"><span class="format">APK</span><h3>Android TV</h3><p>Le catalogue, les fiches et le lecteur dans une interface pensée pour la télécommande.</p><a class="button" href="https://github.com/Totocabal/prisme/releases/download/v2026.12.16/Prisme-TV-0.12.0.apk">Télécharger l’APK TV <span aria-hidden="true">↓</span></a></article>
-        <article class="card"><span class="format">APK</span><h3>Android</h3><p>Explorez votre bibliothèque et reprenez le visionnage sur votre téléphone.</p><a class="button" href="https://github.com/Totocabal/prisme/releases/download/v2026.12.16/Prisme-Mobile-0.5.0.apk">Télécharger l’APK mobile <span aria-hidden="true">↓</span></a></article>
-        <article class="card"><span class="format">PKG</span><h3>macOS</h3><p>Un installeur pour le serveur Jellyfin, l’interface Prisme et le lanceur de la barre des menus.</p><a class="button" href="https://github.com/Totocabal/prisme/releases/download/v2026.12.16/Prisme-2.4.0.pkg">Télécharger le paquet Mac <span aria-hidden="true">↓</span></a></article>
+        <article class="card">
+          <h3>Android TV</h3><p>Pour les téléviseurs et boîtiers sous Android TV ou Google TV.</p>
+          <a class="button" href="https://github.com/Totocabal/prisme/releases/download/v2026.12.16/Prisme-TV-0.12.0.apk">Télécharger l’APK TV <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#installer-tv">Guide Android TV</a>
+        </article>
+        <article class="card">
+          <h3>Android mobile</h3><p>Pour les téléphones et tablettes sous Android.</p>
+          <a class="button" href="https://github.com/Totocabal/prisme/releases/download/v2026.12.16/Prisme-Mobile-0.5.0.apk">Télécharger l’APK mobile <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#installer-android">Guide Android mobile</a>
+        </article>
+        <article class="card">
+          <h3>macOS</h3><p>Installe le serveur Jellyfin avec l’interface Prisme. Mac Apple Silicon, macOS 12 ou ultérieur.</p>
+          <a class="button" href="https://github.com/Totocabal/prisme/releases/download/v2026.12.16/Prisme-2.4.0.pkg">Télécharger le PKG Mac <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#installer-mac">Guide Mac</a>
+        </article>
       </div>
-      <p class="quiet"><a href="https://github.com/Totocabal/prisme/releases/tag/v2026.12.16">Notes de version</a> · <a href="https://github.com/Totocabal/prisme/releases/download/v2026.12.16/SHA256SUMS.txt">Sommes de contrôle SHA-256</a></p>
+      <p class="quiet"><a href="https://github.com/Totocabal/prisme/releases/tag/v2026.12.16">Notes de version</a> · <a href="https://github.com/Totocabal/prisme/releases/download/v2026.12.16/SHA256SUMS.txt">Empreintes SHA-256</a> · <a href="#sources">Sources et licences</a></p>
     </section>
-    <section class="wrap section installation" id="installation" aria-labelledby="guide">
-      <div><h2 id="guide">Installation</h2><p>Avec un serveur Jellyfin déjà configuré, installez simplement le client correspondant à votre appareil.</p></div>
-      <div class="steps">
-        <details open><summary>Android TV</summary><ol><li>Téléchargez l’APK TV et transférez-le sur le téléviseur.</li><li>Ouvrez-le depuis un gestionnaire de fichiers. Si Android demande une autorisation, accordez-la au gestionnaire qui ouvre l’APK.</li><li>Lancez Prisme et saisissez l’adresse de votre serveur Jellyfin et vos identifiants.</li></ol><p>Avec une TV connectée à ADB, vous pouvez aussi exécuter <code>adb install -r Prisme-TV-0.12.0.apk</code>. <a href="https://developer.android.com/tools/adb#install">Guide Android ADB</a></p></details>
-        <details><summary>Téléphone ou tablette Android</summary><ol><li>Téléchargez l’APK mobile sur l’appareil.</li><li>Ouvrez le fichier depuis Téléchargements et, si Android le demande, autorisez l’application qui effectue l’installation.</li><li>Ouvrez Prisme et connectez-vous à votre serveur Jellyfin.</li></ol></details>
-        <details><summary>Mac Apple Silicon</summary><ol><li>Sur un Mac Apple Silicon avec macOS 12 ou ultérieur, ouvrez le paquet téléchargé et suivez l’installeur.</li><li>Dans Applications, ouvrez Prisme. Le lanceur démarre le serveur et ouvre l’interface. Lors de la première configuration, créez un compte et ajoutez vos médiathèques.</li><li>Copiez l’adresse indiquée dans le menu Prisme pour connecter vos appareils Android.</li></ol><p>Si Jellyfin existe déjà sur ce Mac, sauvegardez ses données avant la première ouverture et arrêtez l’ancien serveur avant d’utiliser la même bibliothèque. Cette version est distribuée sans notarisation Apple. <a href="https://support.apple.com/fr-fr/102445">Informations Apple sur l’ouverture des logiciels téléchargés</a></p></details>
+
+    <section class="wrap section" id="installation" aria-labelledby="guide">
+      <header class="section-title"><h2 id="guide">Installation pas à pas</h2><p>Chaque parcours va du téléchargement à la première lecture.</p></header>
+      <aside class="notice" aria-label="Prérequis"><h3>Avant de commencer</h3><p>Sur TV et Android, préparez l’adresse de votre serveur Jellyfin et vos identifiants. Le serveur est l’ordinateur ou le NAS où les vidéos sont stockées. Si vous partez de zéro, le paquet Prisme pour Mac installe un serveur, et Jellyfin propose un guide pour les autres systèmes. <a href="https://jellyfin.org/docs/general/quick-start/">Guide de démarrage de Jellyfin</a></p></aside>
+      <div class="guides">
+        <details class="guide" id="installer-tv" open>
+          <summary><span>Android TV ou Google TV</span></summary>
+          <ol class="timeline">
+            <li><h3>Vérifiez votre téléviseur</h3><p>Dans les réglages de la TV, ouvrez <strong>Système → À propos</strong> ou <strong>Préférences de l’appareil → À propos</strong>. Recherchez Android TV ou Google TV. Vous pouvez aussi utiliser un boîtier Android TV relié à votre écran.</p></li>
+            <li><h3>Copiez l’APK TV sur une clé USB</h3><p>Depuis un ordinateur, téléchargez le fichier <strong>Prisme-TV-0.12.0.apk</strong> dans la section Téléchargements. Copiez le fichier sur une clé USB, puis branchez la clé au téléviseur ou au boîtier.</p></li>
+            <li><h3>Installez avec la télécommande</h3><p>Ouvrez le gestionnaire de fichiers de la TV. Si besoin, installez un gestionnaire depuis le Play Store du téléviseur. Ouvrez la clé USB, sélectionnez l’APK et choisissez <strong>Installer</strong>. Si Android ouvre une page d’autorisation, autorisez le gestionnaire de fichiers, revenez au fichier et relancez l’installation.</p></li>
+            <li><h3>Connectez votre médiathèque</h3><p>Ouvrez <strong>Prisme</strong> depuis la liste des applications. Choisissez votre serveur s’il apparaît. Sinon, choisissez <strong>Autre adresse</strong> et entrez l’adresse complète, par exemple <code>http://192.168.1.20:8096</code>, en remplaçant l’adresse par la vôtre. Saisissez votre nom d’utilisateur et votre mot de passe Jellyfin, puis sélectionnez un film et choisissez <strong>Lire</strong>.</p></li>
+          </ol>
+          <details class="troubleshooting"><summary>La TV ne peut pas ouvrir l’APK depuis la clé USB</summary><p>Sur une TV qui propose le débogage sans fil, connectez la TV et votre ordinateur au même réseau. Installez Android SDK Platform-Tools. Dans les options pour les développeurs de la TV, ouvrez <strong>Débogage sans fil → Associer à l’aide d’un code</strong>. Sur l’ordinateur, ouvrez un terminal dans le dossier contenant l’APK. Utilisez l’adresse et le port affichés pour l’association, puis le port de connexion affiché sur l’écran principal du débogage sans fil.</p><pre><code>adb pair ADRESSE_TV:PORT_ASSOCIATION
+adb connect ADRESSE_TV:PORT_CONNEXION
+adb install -r Prisme-TV-0.12.0.apk</code></pre><p>Après installation, désactivez le débogage si vous l’aviez activé pour cette opération. <a href="https://developer.android.com/tools/adb">Documentation Android ADB</a></p></details>
+        </details>
+
+        <details class="guide" id="installer-android">
+          <summary><span>Téléphone ou tablette Android</span></summary>
+          <ol class="timeline">
+            <li><h3>Téléchargez l’APK sur le téléphone</h3><p>Ouvrez cette page sur votre appareil Android et choisissez <strong>Télécharger l’APK mobile</strong>. À la fin du téléchargement, ouvrez la notification ou retrouvez <strong>Prisme-Mobile-0.5.0.apk</strong> dans le dossier Téléchargements de l’application Fichiers.</p></li>
+            <li><h3>Autorisez l’installation si Android le demande</h3><p>Ouvrez l’APK. Si Android demande l’autorisation d’installer depuis le navigateur ou l’application Fichiers, ouvrez les réglages proposés et autorisez uniquement cette application. Revenez en arrière, choisissez <strong>Installer</strong>, puis <strong>Ouvrir</strong>.</p></li>
+            <li><h3>Ouvrez votre médiathèque</h3><p>Si votre serveur est chez vous, connectez le téléphone à votre Wi-Fi habituel. Dans Prisme, choisissez le serveur détecté ou saisissez son adresse. Entrez vos identifiants Jellyfin. Ouvrez un film et lancez la lecture.</p></li>
+          </ol>
+        </details>
+
+        <details class="guide" id="installer-mac">
+          <summary><span>Mac Apple Silicon</span></summary>
+          <ol class="timeline">
+            <li><h3>Vérifiez que votre Mac est compatible</h3><p>Dans le menu Apple, ouvrez <strong>À propos de ce Mac</strong>. La ligne Puce doit indiquer une puce Apple, par exemple M1 ou M2. La version de macOS doit être 12 ou ultérieure.</p></li>
+            <li><h3>Ouvrez le paquet téléchargé</h3><p>Dans Finder, ouvrez Téléchargements puis <strong>Prisme-2.4.0.pkg</strong>. Suivez l’Assistant d’installation. Le PKG est distribué sans notarisation Apple. Si macOS affiche une alerte, vérifiez l’origine et l’empreinte du fichier avant de suivre les instructions Apple. <a href="https://support.apple.com/fr-fr/102445">Aide Apple</a></p></li>
+            <li><h3>Lancez Prisme depuis Applications</h3><p>Sur un Mac qui héberge déjà Jellyfin, sauvegardez ses données et arrêtez le serveur existant avant d’ouvrir Prisme. Le lanceur peut reprendre la médiathèque locale existante. Sur une installation neuve, l’assistant Jellyfin s’ouvre dans le navigateur. Créez votre compte et ajoutez au moins un dossier de films ou de séries. <a href="https://jellyfin.org/docs/general/quick-start/">Guide de démarrage de Jellyfin</a></p></li>
+            <li><h3>Connectez vos autres appareils</h3><p>Dans la barre de menus du Mac, ouvrez le menu <strong>Prisme</strong> et copiez l’adresse proposée. Saisissez-la sur votre TV ou votre téléphone, avec le compte créé dans l’assistant. Pour regarder sur le réseau de la maison, gardez le Mac allumé et les appareils sur le même réseau.</p></li>
+          </ol>
+        </details>
       </div>
+      <details class="troubleshooting"><summary>Prisme ne trouve pas mon serveur</summary><p>Vérifiez que le serveur est allumé et utilisez son adresse complète, protocole et port compris. Ouvrez la même adresse dans le navigateur d’un appareil du réseau. Si la page de connexion apparaît, utilisez ces mêmes identifiants dans Prisme. Pour un serveur géré par une autre personne, demandez-lui l’adresse et le compte à utiliser.</p></details>
+    </section>
+
+    <section class="wrap section sources" id="sources" aria-labelledby="titre-sources">
+      <header class="section-title"><h2 id="titre-sources">Sources et licences</h2><p>Prisme est un projet indépendant de Cabal Games, sans affiliation avec le projet Jellyfin. Le nom Jellyfin identifie le serveur compatible et le logiciel intégré au paquet macOS. Les applications se connectent à votre médiathèque et sont destinées à la lecture des médias que vous avez le droit d’utiliser. <a href="https://jellyfin.org/docs/general/contributing/branding/">Règles de marque Jellyfin</a> · <a href="https://jellyfin.org/docs/general/community-standards/servers/">Politique des serveurs Jellyfin</a></p></header>
+      <ul class="source-links">
+        <li><a href="https://github.com/Totocabal/prisme/tree/v2026.12.16">Sources Prisme correspondant aux installateurs</a></li>
+        <li><a href="https://github.com/Totocabal/prisme/blob/v2026.12.16/web/LICENSE">Licence GPL v2 de Prisme Web</a></li>
+        <li><a href="https://github.com/Totocabal/prisme/releases/download/v2026.12.16/Jellyfin-Server-12.4-sources.tar.gz">Archive des sources de Jellyfin Server 12.4</a></li>
+        <li><a href="https://github.com/Totocabal/prisme/releases/download/v2026.12.16/Jellyfin-FFmpeg-8.1.3-1-sources.tar.gz">Archive des sources de Jellyfin FFmpeg 8.1.3-1</a></li>
+        <li><a href="https://github.com/Totocabal/prisme/blob/main/web/macos-launcher/SOURCES.txt">Notice des composants du paquet macOS</a></li>
+      </ul>
     </section>
   </main>
-  <footer class="wrap footer"><div><a href="https://cabalgames.fr/">Cabal Games</a><p>Prisme est un projet indépendant basé sur Jellyfin.</p></div><a href="https://github.com/Totocabal/prisme">Sources et licences ↗</a></footer>
+
+  <footer class="wrap footer"><a href="https://cabalgames.fr/">Cabal Games</a><a href="https://github.com/Totocabal/prisme">Code source et assistance Prisme sur GitHub ↗</a></footer>
 </body>
 </html>

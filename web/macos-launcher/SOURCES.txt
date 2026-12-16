@@ -1,8 +1,11 @@
 Prisme pour macOS contient les composants suivants.
 
 - Serveur officiel Jellyfin 12.4, GPL 2.0 : https://github.com/jellyfin/jellyfin/tree/v12.4
-- FFmpeg pour Jellyfin 8.1.3 et correctifs Jellyfin : https://github.com/jellyfin/jellyfin-ffmpeg/tree/v8.1.3-2
+- FFmpeg pour Jellyfin 8.1.3-1 et correctifs Jellyfin : https://github.com/jellyfin/jellyfin-ffmpeg/tree/v8.1.3-1
 - Interface Prisme et lanceur macOS : https://github.com/Totocabal/prisme/tree/v2026.12.16/web
 - Plugin Prisme Métadonnées : https://github.com/Totocabal/prisme/tree/v2026.12.16/plugin
 
 Prisme est un projet indépendant basé sur Jellyfin.
+
+Les archives des sources du serveur et de FFmpeg sont disponibles avec le PKG :
+https://github.com/Totocabal/prisme/releases/tag/v2026.12.16
