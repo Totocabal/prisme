@@ -21,7 +21,9 @@ sections = {}
 for match in re.finditer(r'^#{2,3} (\d+(?:\.\d+)?)\.? ([^\n]+)\n(.*?)(?=^#{2,3} |\Z)',
                          SOURCE.read_text(), re.M | re.S):
     number, title, body = match.groups()
-    sections[number] = title, body.strip().removesuffix('---').strip()
+    content = body.strip().removesuffix('---').strip()
+    if content:
+        sections[number] = title, content
 
 
 def slug(title):
@@ -195,9 +197,18 @@ for label in ('Clés de services', 'Recommandations', 'À corriger', 'Identifica
 chapter('depannage', troubleshooting)
 
 plugin_sections = []
-for number in ('7.1', '7.2', '7.3', '7.4', '7.5', '7.6', '7.7'):
-    title = sections[number][0].replace('*(2.4.0)*', '(2.4.0)')
-    content = source(number).replace('Voir 5.3.', 'Voir [Identification](administration-identification.html).')
+plugin_numbers = sorted(
+    (number for number in sections if number.startswith('7.')),
+    key=lambda number: int(number.split('.')[1]),
+)
+for number in plugin_numbers:
+    title = (sections[number][0].replace('*(2.4.0)*', '(2.4.0)')
+             .removesuffix(' (à mettre en avant dans le wiki)'))
+    content = (source(number)
+               .replace('Voir 5.3.', 'Voir [Identification](administration-identification.html).')
+               .replace('voir partie 8', 'voir [Tâches planifiées Prisme](#taches-planifiees-prisme)')
+               .replace('Administration > Prisme > Clés de services',
+                        '[Administration → Prisme → Clés de services](administration-cles-de-services.html)'))
     plugin_sections.append((title, content))
 chapter('plugin', source('7') + ''.join(part(title, content) for title, content in plugin_sections)
         + part('Tâches planifiées Prisme', source('8')), [title for title, _ in plugin_sections] + ['Tâches planifiées Prisme'])
@@ -287,9 +298,9 @@ groups = {
         admin('Sagas et ajouts récents', 'Prisme', 'Choisis comment apparaissent les collections et les nouveautés.',
               saga_intro, saga_controls, 'Les applis' + saga_effects,
               'Une date déjà présente dans les métadonnées a priorité.'),
-        admin('Métadonnées automatiques', 'Prisme', 'Complète les fiches et vérifie leur identification.',
-              'Ouvre la page du [plugin Prisme Métadonnées](plugin.html).',
-              'Consulte le [tableau des réglages du plugin](plugin.html).',
+        admin('Métadonnées automatiques', 'Prisme', 'Identifie et complète les fiches, puis uniformise les genres et le public des films.',
+              'La page du [plugin Prisme Métadonnées](plugin.html) suit les étapes Identifier, Compléter et Uniformiser.',
+              'Consulte les [réglages du plugin, étape par étape](plugin.html).',
               'Les fiches complétées apparaissent dans les applis.', 'Un champ verrouillé reste intact.'),
     ],
 }

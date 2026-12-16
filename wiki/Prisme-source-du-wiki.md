@@ -278,48 +278,69 @@ Ouvre la **page du plugin Prisme Métadonnées** (voir partie 7).
 
 Accès : Administration > Prisme > **Métadonnées automatiques** (ou Avancé > Extensions > Prisme Métadonnées).
 
-**En-tête** : « Complète les fiches à partir de TMDb, OMDb et Wikipédia ; Gemini rédige ce qui manque. Seuls les
-champs vides ou restés en anglais sont modifiés, jamais un champ verrouillé. »
+### 7.0 Comprendre le traitement d'une fiche (à mettre en avant dans le wiki)
 
-### 7.1 Clés API
-Clé Gemini, Modèle Gemini (défaut `gemini-flash-lite-latest`), Clé TMDb (v3), Clé OMDb. Mêmes clés que la page
-« Clés de services ».
+Quand un fichier arrive, **Jellyfin passe d'abord**, puis Prisme, en trois étapes. La page de réglages suit cet ordre.
 
-### 7.2 Langue
-| Réglage | Défaut | Rôle |
+| Ordre | Qui | Ce qui se passe |
 | --- | --- | --- |
-| Langue (code) | `fr` | Langue des textes complétés. |
-| Pays (code, pour la classification) | `FR` | Pays de la classification d'âge (format « FR-12 »). |
-| Traduire aussi ce qui est déjà rempli en anglais (résumés, genres, tags, titres d'épisodes) | activé | Sinon, seuls les champs vides sont complétés. |
+| 1 | Jellyfin | Repère le fichier et crée une fiche presque vide. |
+| 2 | Jellyfin (son TMDb intégré, sans clé) | Devine le titre d'après le nom du fichier ; récupère fiche, acteurs, genres et images. |
+| 3 | Jellyfin | Lit le fichier : durée, pistes audio, sous-titres. |
+| 4 | **Prisme — 1. Identifier** (TMDb, clé Prisme) | Vérifie avec le nom du fichier, l'année et **la durée** que c'est le bon titre ; corrige les épisodes mal reconnus. Dans le doute : rien ne change, le titre va dans la page Identification. **Gemini n'intervient pas.** |
+| 5 | **Prisme — 2. Compléter** (TMDb, OMDb, Wikipédia, Gemini) | Remplit les champs vides ou restés en anglais : titre traduit, résumé, slogan, classification, notes, genres manquants, tags d'ambiance. **Seul endroit où Gemini rédige ou traduit.** |
+| 6 | **Prisme — 3. Uniformiser** (aucun service) | Remplace les genres des films par la liste Prisme et pose l'étiquette de public. |
 
-### 7.3 Champs à compléter
-| Réglage | Défaut |
-| --- | --- |
-| Résumé (manquant ou en anglais) | activé |
-| Tags d'ambiance et de thème | activé |
-| Nombre maximal de tags ajoutés | 5 |
-| Genres (si aucun) | activé |
-| Classification d'âge du pays | activé |
-| Titre traduit | activé |
-| Slogan | activé |
-| Note IMDb comme note du public | activé |
-| Rotten Tomatoes comme note critique | activé |
+À retenir : **identifier** = « quel film est-ce ? » ; **compléter** = « la fiche est-elle complète et en français ? ».
+Gemini sert à deux choses sans lien : compléter les fiches, et calculer les recommandations. Il y a **deux TMDb** :
+celui de Jellyfin (étape 2, rien à régler) et celui de Prisme avec ta clé (étapes 4 et 5, recherche d'images).
 
-La note Rotten Tomatoes (via OMDb) s'affiche sur les fiches TV et Mobile : tomate rouge si « frais » (60 % et plus),
+### 7.1 En-tête de la page
+- Texte qui résume les trois étapes. « Un champ verrouillé n'est jamais modifié. »
+- **Pastilles des clés** : TMDb, OMDb, Gemini, avec ✓ (configurée) ou – (absente). La valeur des clés n'est jamais
+  affichée. Bouton **Régler les clés** (descend à la section Clés).
+- Sous chaque réglage, en petit, le **service utilisé** (TMDb, OMDb, Gemini, « sans clé »). Sans la clé, le réglage
+  n'a simplement pas d'effet.
+
+### 7.2 Étape « 1. Identifier »
+| Réglage | Service | Défaut | Rôle |
+| --- | --- | --- | --- |
+| Retrouver le film ou la série d'après le nom du fichier et la durée *(2.4.0)* | TMDb | activé | Voir 5.3. Dans le doute, rien ne change : les propositions attendent dans Médiathèque > Identification. |
+| Retrouver numéro, titre et résumé des épisodes mal identifiés | TMDb | activé | Corrige les épisodes reconnus de travers. |
+| … en reconnaissant l'épisode par le titre dans le nom du fichier | — | activé | Quand le fichier contient le titre de l'épisode. |
+| … et en dernier recours par la durée (si un seul épisode de la saison correspond) | — | activé | Méthode la moins sûre. |
+
+### 7.3 Étape « 2. Compléter »
+Seuls les champs vides, ou restés en anglais, sont remplis.
+
+| Réglage | Service | Défaut |
+| --- | --- | --- |
+| Langue des fiches (code) | — | `fr` |
+| Pays de la classification d'âge (code) — FR donne « FR-12 », US donne « PG-13 » | — | `FR` |
+| Traduire aussi ce qui est déjà rempli en anglais (résumés, genres, tags, titres d'épisodes) | Gemini | activé |
+| **Textes** : Titre traduit | TMDb | activé |
+| Résumé manquant ou en anglais | TMDb, Wikipédia, puis Gemini | activé |
+| Slogan | TMDb, traduit par Gemini | activé |
+| Consulter Wikipédia | sans clé | activé |
+| **Classification et notes** : Classification d'âge du pays, si absente | TMDb | activé |
+| Note IMDb comme note du public | OMDb | activé |
+| Rotten Tomatoes comme note critique | OMDb | activé |
+| **Genres et tags** : Genres, quand la fiche n'en a aucun | TMDb | activé |
+| Tags d'ambiance et de thème (ex. « voyage dans le temps », « huis clos ») — à ne pas confondre avec l'étiquette de public | Gemini | activé |
+| Nombre maximal de tags ajoutés par fiche | — | 5 |
+
+La note Rotten Tomatoes s'affiche sur les fiches TV et Mobile : tomate rouge si « frais » (60 % et plus),
 éclaboussure verte sinon.
 
-### 7.4 Identification *(2.4.0)*
-**Retrouver le film ou la série d'après le nom du fichier et la durée** (activé par défaut). Voir 5.3.
-
-### 7.5 Genres et public des films *(2.4.0)*
-**Remplacer les genres par la liste Prisme et indiquer le public** (activé par défaut).
+### 7.4 Étape « 3. Uniformiser (films) » *(2.4.0)*
+**Remplacer les genres par la liste Prisme et indiquer le public** (activé par défaut, aucun service appelé).
 
 - Les genres de chaque **film** sont remplacés par une liste fixe, toujours écrite pareil, quelle que soit la source
   (TMDb en français ou en anglais, IMDb, fichier NFO) :
   Action, Aventure, Animation, Biopic, Comédie, Comédie musicale, Documentaire, Drame, Fantastique, Guerre,
   Historique, Horreur, Musique, Policier, Romance, Science-fiction, Sport, Thriller, Western.
-- Exemples de correspondances : « Sci-Fi », « Science Fiction » → Science-fiction ; « Sci-Fi & Fantasy » →
-  Science-fiction **et** Fantastique ; « Crime » → Policier ; « Mystère » → Thriller ; « Biography » → Biopic.
+- Exemples : « Sci-Fi », « Science Fiction » → Science-fiction ; « Sci-Fi & Fantasy » → Science-fiction **et**
+  Fantastique ; « Crime » → Policier ; « Mystère » → Thriller ; « Biography » → Biopic.
 - Retirés : « Familial » et « Enfants » (c'est le public), « Téléfilm » (c'est un format).
 - Certains mots-clés TMDb ajoutent un genre absent chez TMDb : biography → Biopic, musical → Comédie musicale,
   sports → Sport ; un film de concert → Documentaire et Musique.
@@ -336,28 +357,25 @@ La note Rotten Tomatoes (via OMDb) s'affiche sur les fiches TV et Mobile : tomat
   | *(aucune)* | Ni classification ni indice. |
 
 - Seule l'étiquette posée par Prisme change ; les étiquettes saisies à la main restent. Un champ **verrouillé**
-  (genres ou étiquettes) n'est jamais modifié.
-- Appliqué à chaque actualisation des métadonnées, après TMDb. Pour les films déjà présents : tâche
-  « Uniformiser les genres et le public des films ».
-- Les séries ne sont pas concernées.
+  (genres ou étiquettes) n'est jamais modifié. Les séries ne sont pas concernées.
+- Films déjà présents : tâche « Uniformiser les genres et le public des films ».
 
-### 7.6 Épisodes
-| Réglage | Rôle |
-| --- | --- |
-| Retrouver numéro, titre et résumé des épisodes mal identifiés | Corrige les épisodes reconnus de travers. |
-| Reconnaître l'épisode par le titre dans le nom du fichier | Quand le fichier contient le titre de l'épisode. |
-| En dernier recours, par la durée (si un seul épisode de la saison correspond) | Dernière méthode, la moins sûre. |
+### 7.5 « Quand Prisme intervient »
+| Réglage | Défaut | Rôle |
+| --- | --- | --- |
+| Compléter à chaque actualisation des métadonnées | activé | Décoché, la complétion (étape 2) et la correction des épisodes attendent la tâche de la nuit. La vérification de l'identification et l'uniformisation ont toujours lieu. |
+| Recompléter une fiche quand je l'actualise à la main (menu ⋮ > Actualiser les métadonnées), même déjà complétée | activé | Force la complétion d'une fiche précise. |
+| Pause entre deux fiches pendant les tâches (ms) | 1 500 | Ménage les services gratuits (OMDb : 1 000 requêtes par jour). |
 
-### 7.7 Fonctionnement
-| Réglage | Rôle |
-| --- | --- |
-| Compléter automatiquement à chaque actualisation des métadonnées | Prisme passe sur chaque nouvelle fiche. |
-| Relancer Prisme quand j'actualise un élément à la main (menu ⋮ > Actualiser les métadonnées) | Retraite la fiche même déjà complétée. |
-| Utiliser Wikipédia comme source | Source supplémentaire d'informations, en plus de TMDb et OMDb. |
-| Pause entre deux éléments (ms, tâche planifiée) | Ralentit les tâches pour ménager les services (défaut 1 500 ms). |
+Rappel des tâches de nuit en bas de section (voir partie 8).
 
-Bouton **Enregistrer** en bas de page. Rappel : « Pour traiter toute la bibliothèque : Tableau de bord > Tâches
-planifiées > Prisme. »
+### 7.6 « Clés »
+Champs **en écriture seule** : Nouvelle clé TMDb (v3), Nouvelle clé OMDb, Nouvelle clé Gemini, Modèle Gemini.
+Toujours vides à l'ouverture : taper une nouvelle clé la remplace, laisser vide garde l'actuelle. Avec Prisme Web,
+préférer Administration > Prisme > Clés de services (qui permet aussi de **tester** chaque clé). Cette section sert
+surtout sur un serveur Jellyfin sans Prisme Web.
+
+Bouton **Enregistrer** en bas de page ; les pastilles de l'en-tête se mettent à jour.
 
 ---
 
