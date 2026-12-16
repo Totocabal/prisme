@@ -2,7 +2,7 @@
 
 Prisme réunit deux clients Jellyfin pour Android, l’interface Prisme Web, un lanceur macOS avec serveur intégré et un plugin de métadonnées.
 
-[Installation et téléchargements](https://cabalgames.fr/prisme/) · [Versions et sommes de contrôle](https://github.com/Totocabal/prisme/releases)
+[Installation et téléchargements](https://cabalgames.fr/prisme/) · [Wiki d’utilisation](https://cabalgames.fr/prisme/wiki.html) · [Versions et sommes de contrôle](https://github.com/Totocabal/prisme/releases)
 
 | Dossier | Contenu |
 | --- | --- |

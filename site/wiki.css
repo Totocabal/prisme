@@ -1,0 +1,89 @@
+.top nav a[aria-current=page] {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.wiki-hero {
+  padding-block: clamp(2.75rem, 6vw, 5.5rem);
+  background: radial-gradient(ellipse at 29% 14%, #26284b, transparent 72%);
+}
+
+.wiki-hero h1 {
+  font-size: clamp(2.75rem, 6.8vw, 5.5rem);
+  margin-block: .7rem .8rem;
+}
+
+.wiki-hero h1 em { display: inline-block; }
+.wiki-hero p:not(.platforms) { color: var(--muted); max-width: 57ch; }
+.wiki-hero .text-link { display: inline-block; margin-top: 1rem; text-decoration: underline; }
+
+.wiki-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 48rem);
+  gap: var(--stack) clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-block: var(--stack) var(--section-space);
+}
+
+.wiki-toc {
+  position: sticky;
+  top: var(--stack);
+  padding: 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.wiki-toc h2 { font-size: 1rem; letter-spacing: 0; }
+.wiki-toc ul { display: grid; gap: .15rem; list-style: none; padding: 0; margin: 0; }
+
+.wiki-toc a {
+  display: block;
+  padding-block: .42rem;
+  color: var(--muted);
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+.wiki-toc a:hover { color: var(--ink); text-decoration: underline; }
+.wiki-section + .wiki-section { margin-top: var(--stack); padding-top: var(--stack); border-top: 1px solid var(--line); }
+.wiki-section h2 { font-size: clamp(1.7rem, 3.8vw, 2.85rem); }
+.wiki-section .timeline { padding: .9rem 0 0; }
+.wiki-section .timeline li:last-child { padding-bottom: 0; }
+.wiki-tip { margin-block: 1.35rem 0; }
+
+kbd {
+  padding: .06em .34em;
+  border: 1px solid #49567e;
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--panel);
+  font: inherit;
+  font-size: .85em;
+  white-space: nowrap;
+}
+
+.wiki-settings {
+  display: grid;
+  gap: .7rem;
+  margin-top: 1rem;
+}
+
+.wiki-settings > div {
+  padding: 1rem var(--card-padding);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.wiki-settings dt { font-weight: 700; margin-bottom: .25rem; }
+.wiki-settings dd, .wiki-answer { color: var(--muted); }
+.wiki-section .guides { margin-top: 1rem; }
+.wiki-answer { padding: 1rem var(--card-padding); }
+
+@media (max-width: 730px) {
+  .wiki-layout { grid-template-columns: minmax(0, 1fr); }
+  .wiki-toc { position: static; }
+  .wiki-toc ul { grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .15rem .65rem; }
+}
